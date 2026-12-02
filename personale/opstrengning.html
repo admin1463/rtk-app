@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="692094f65256">
+<meta name="rtk-version" content="ccf4fd12e6a9">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -52,7 +52,7 @@
 
     <!-- Aflevering: afleveringsskabet -->
     <div class="fane" id="fane-koe" role="tabpanel">
-      <!-- Kodelåse på de to skabe (Lars 21. oktober kl. 19.44 til 20.30). Ny kode i to tryk -->
+      <!-- Kodelåse på de to skabe (Lars 21. oktober kl. 19.44 til 20.30). Ny kode i to tryk. Egen kode til låse med fast kode (Lars 2. december kl. 15.06) -->
       <section id="koderBoks" class="kl-boks" aria-labelledby="koderH"><b id="koderH" style="font-size:17px">Koder til skabene</b>
         <div id="koderListe" aria-live="polite"><p class="po-note" style="margin:6px 0 0">Henter …</p></div>
         <div id="koderMsg" class="msg" aria-live="polite"></div>
@@ -213,7 +213,7 @@
 
 <script src="../konfig.js?v=869b7a78d104"></script>
 <script src="../adminpin.js?v=072d3999ca21"></script>
-<script src="../visning.js?v=9cd5651130e5"></script>
+<script src="../visning.js?v=491810b71d5d"></script>
 <script>
 // Adressen til motoren står i konfig.js (fælles for alle sider)
 const MILJOE = window.RTK_KONFIG.miljoe;
@@ -491,6 +491,9 @@ $('tjekKnap').addEventListener('click', async () => {
 
 // ---- Koder til skabene. App'en foreslår en ny kode, opstrengeren sætter den på låsen og bekræfter (Lars 21. oktober kl. 20.30)
 let KODER_S = null, kodeId = nyId(), kodeTravl = false;
+// Egen kode (Lars 2. december kl. 15.06): en lås med fast kode fra fabrikken kan ikke få den foreslåede kode. EGEN er åben, når feltet vises
+let EGEN = null;
+const egenRen = (k) => String(k || '').replace(/[\s.\-]/g, '');
 const kodeMell = (k) => String(k).split('').join(' ');
 function visKoderS() {
   const x = KODER_S; if (!x) return;
@@ -509,6 +512,17 @@ function visKoderS() {
       '<button type="button" class="ghost small" style="margin-top:8px" data-kfor="' + esc(s.skab) + '" data-ny="' + esc(s.ny) + '">Fortryd</button>' +
       (s.skab === 'afhentning' && x.klarMedSms ? '<p class="po-note" style="margin:8px 0 0">' + x.klarMedSms + (x.klarMedSms === 1 ? ' ketsjer ligger' : ' ketsjere ligger') + ' klar med den gamle kode. ' + (x.klarMedSms === 1 ? 'Medlemmet' : 'Medlemmerne') + ' får en ny sms med den nye kode.</p>' : '') + '</div>';
   });
+  if (EGEN) {
+    h += '<div class="kl-ny" id="egenBoks"><b>Indtast egen kode</b>' +
+      '<p style="margin:4px 0 8px;font-size:14.5px">Til en lås med fast kode. Koden gælder med det samme.</p>' +
+      '<div class="os-vaelg" style="grid-template-columns:1fr 1fr" role="group" aria-label="Vælg skabet">' +
+      x.skabe.map((s) => '<button type="button" style="font-size:15px" data-kegenskab="' + esc(s.skab) + '" aria-pressed="' + String(EGEN.skab === s.skab) + '">' + esc(s.navn) + '</button>').join('') + '</div>' +
+      '<label for="egenKode" class="os-lbl">Låsens kode</label>' +
+      '<input id="egenKode" class="os-felt" inputmode="numeric" pattern="[0-9 ]*" maxlength="12" autocomplete="off" value="' + esc(EGEN.kode) + '">' +
+      (EGEN.skab === 'afhentning' && x.klarMedSms ? '<p class="po-note" style="margin:8px 0 0">' + x.klarMedSms + (x.klarMedSms === 1 ? ' ketsjer ligger' : ' ketsjere ligger') + ' klar. ' + (x.klarMedSms === 1 ? 'Medlemmet' : 'Medlemmerne') + ' får en sms med koden.</p>' : '') +
+      '<button type="button" class="af-chip fyldt os-stor" style="width:100%;justify-content:center;margin-top:10px" data-kegen="1">Gem koden</button>' +
+      '<button type="button" class="ghost small" style="margin-top:8px" data-kegenluk="1">Fortryd</button></div>';
+  } else h += '<button type="button" class="ghost small" style="margin-top:8px" data-kegenaabn="1">Indtast egen kode</button>';
   liste.innerHTML = h;
 }
 async function hentKoder() {
@@ -516,27 +530,49 @@ async function hentKoder() {
   catch (err) { $('koderListe').innerHTML = ''; besked($('koderMsg'), err.message, 'err'); }
 }
 $('koderListe').addEventListener('click', async (e) => {
-  const b = e.target.closest('button[data-kny],button[data-ksat],button[data-kfor]');
+  const b = e.target.closest('button[data-kny],button[data-ksat],button[data-kfor],button[data-kegenaabn],button[data-kegenskab],button[data-kegenluk],button[data-kegen]');
   if (!b || kodeTravl) return;
-  const skab = b.dataset.kny || b.dataset.ksat || b.dataset.kfor;
-  const handling = b.dataset.kny ? 'kodeNy' : b.dataset.ksat ? 'kodeSat' : 'kodeFortryd';
+  // Egen kode: åbn, vælg skab og fortryd sker kun på siden
+  if (b.dataset.kegenaabn || b.dataset.kegenluk || b.dataset.kegenskab) {
+    if (b.dataset.kegenaabn) EGEN = { skab: '', kode: '' };
+    else if (b.dataset.kegenluk) EGEN = null;
+    else EGEN.skab = b.dataset.kegenskab;
+    besked($('koderMsg'), ''); visKoderS();
+    const f = $('koderListe').querySelector(b.dataset.kegenaabn ? 'button[data-kegenskab]' : b.dataset.kegenluk ? 'button[data-kegenaabn]' : '#egenKode'); if (f) f.focus();
+    return;
+  }
+  const egen = !!b.dataset.kegen;
+  if (egen) {
+    EGEN.kode = egenRen($('egenKode').value);
+    if (!EGEN.skab) return besked($('koderMsg'), 'Vælg skabet', 'err');
+    if (!/^\d{3,8}$/.test(EGEN.kode)) return besked($('koderMsg'), 'Skriv låsens kode med 3 til 8 cifre', 'err');
+  }
+  const skab = egen ? EGEN.skab : b.dataset.kny || b.dataset.ksat || b.dataset.kfor;
+  const handling = egen ? 'kodeEgen' : b.dataset.kny ? 'kodeNy' : b.dataset.ksat ? 'kodeSat' : 'kodeFortryd';
   kodeTravl = true; b.disabled = true; besked($('koderMsg'), 'Gemmer …');
   try {
-    const r = await motor('opstrengning', handling, { skab, ny: b.dataset.ny || '' }, kodeId);
+    const r = await motor('opstrengning', handling, egen ? { skab, kode: EGEN.kode } : { skab, ny: b.dataset.ny || '' }, kodeId);
+    if (egen) EGEN = null;
     kodeId = nyId(); KODER_S = r; visKoderS();
-    if (handling === 'kodeSat') {
+    if (handling === 'kodeSat' || egen) {
       const navn = r.skabe.find((s) => s.skab === skab).navn.toLowerCase();
       let m = 'Koden til ' + navn + 'et er skiftet.';
       if (skab === 'afhentning' && r.sendt) m += ' ' + r.sendt + ' sms med den nye kode er sendt.';
       if (r.ikkeSendt) m += ' ' + r.ikkeSendt + ' sms kunne ikke sendes. Medlemmerne kan se koden ved at slå ketsjernummeret op.';
       besked($('koderMsg'), m, r.ikkeSendt ? 'err' : 'okm');
     } else besked($('koderMsg'), '');
-    const f = $('koderListe').querySelector(handling === 'kodeNy' ? 'button[data-ksat]' : 'button[data-kny]'); if (f) f.focus();
+    const f = $('koderListe').querySelector(handling === 'kodeNy' ? 'button[data-ksat]' : egen ? 'button[data-kegenaabn]' : 'button[data-kny]'); if (f) f.focus();
   } catch (err) {
     besked($('koderMsg'), err.message, 'err'); if (!err.net) kodeId = nyId();
     if (/ændret imens|ingen ny kode|venter allerede/.test(err.message)) hentKoder(); else b.disabled = false;
   }
   kodeTravl = false;
+});
+// Det indtastede huskes, når listen tegnes igen, og Enter gemmer
+$('koderListe').addEventListener('input', (e) => { if (EGEN && e.target.id === 'egenKode') { EGEN.kode = e.target.value; besked($('koderMsg'), ''); } });
+$('koderListe').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.id !== 'egenKode') return;
+  e.preventDefault(); const k = $('koderListe').querySelector('button[data-kegen]'); if (k) k.click();
 });
 
 // ---- QR-koden til afleveringsskabet (kun administratorer)
@@ -894,6 +930,6 @@ if (!token) location.replace('./?til=opstrengning.html');
 else { const husket = migHusket(); if (husket) { person = husket; visOmraade(); migHent().then((p) => { if ((p.roller || []).join(' ') !== (husket.roller || []).join(' ')) location.reload(); }).catch(() => {}); } else migHent().then((p) => { person = p; visOmraade(); }).catch(() => {}); }
 </script>
 <script src="../velkomst.js?v=0c6d2cc815a7"></script>
-<script src="../ace.js?v=f16258091977"></script>
+<script src="../ace.js?v=8c46fe7cee29"></script>
 </body>
 </html>
