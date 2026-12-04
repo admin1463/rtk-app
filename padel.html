@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="2ee7ef9ee260">
+<meta name="rtk-version" content="2d7f81c678e7">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -207,6 +207,9 @@ html:not(.aaben) .efter{display:none!important}
 .pv [hidden]{display:none!important}
 .pv-honning{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .pv-trinv{list-style:none;margin:26px 0 0;padding:0}
+.pv-vilk{margin-top:22px}
+.pv-vilk .pv-trinv{margin-top:6px}
+.pv-vilk .pv-trinv li:last-child{padding-bottom:2px}
 .pv-trinv li{border-left:4px solid var(--teal);padding:2px 0 16px 16px}
 .pv-trinv li.nu{border-color:var(--pink)}
 .pv-trinv i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--court)}
@@ -278,7 +281,7 @@ html:not(.aaben) .efter{display:none!important}
  .pv-tilm .pv-form{order:2}
  .pv-tilm-v{display:contents}
  .pv-tilm-v>.kick,.pv-tilm-v>h2,.pv-tilm-v>p.graa:first-of-type{order:1}
- .pv-trinv,.pv-tilm-v>p:last-child{order:3}
+ .pv-vilk,.pv-tilm-v>p:last-child{order:3}
  .pv-cta{display:block;position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
  .pv-cta .knap{display:block;text-align:center}
  .pv-cta.skjult{display:none}
@@ -366,14 +369,18 @@ html:not(.aaben) .efter{display:none!important}
 <div class="pv-tilm-v">
     <div class="kick">Forhåndstilmelding 2027</div>
     <h2 class="foer">Forhåndstilmeldingen åbner onsdag 18. november kl. 10</h2><h2 class="efter">Skriv jer op</h2>
-    <p class="graa">Forhåndstilmeldingen åbner onsdag 18. november kl. 10 og lukker 10. december 2026. Alle får svar senest 15. december. Du kan skrive flere spillere op på én gang, fx dig selv og dine børn. Der er et begrænset antal pladser, kun 8 til 10 på hvert hold. Når I har skrevet jer op, betaler I 500 kr. pr. spiller i depositum i ForeningLet inden for 48 timer. Voksne skal være på padelniveau 1,5. Er du voksen og helt ny, eller er du 60+ og vil spille i dagtimerne, så se <a href="#andre">listerne uden depositum</a>.</p>
+    <!-- Kort tekst og vilkårene foldet sammen, så formularen kommer hurtigt (Lars 4. december 2026 kl. 11.20) -->
+    <p class="graa">Det tager et par minutter. Skriv alle spillere i familien op på én gang, så får I ét tilmeldingsnummer. Bagefter betaler I 500 kr. pr. spiller i depositum i ForeningLet inden for 48 timer. Der er et begrænset antal pladser, kun 8 til 10 på hvert hold. Tilmeldingen lukker 10. december, og alle får svar senest 15. december.</p>
+    <details class="pv-regn pv-vilk">
+    <summary><span>Sådan foregår det, og vilkår for depositum</span><span class="plus" aria-hidden="true">+</span></summary>
     <ol class="pv-trinv">
-      <li class="nu"><i class="foer">Fra 18. november kl. 10</i><i class="efter">Nu</i><b>Skriv jer op her</b><span>Spillere, dage og hvordan I vil give en hånd. Du får et tilmeldingsnummer, som vi bruger til at finde jeres betaling.</span></li>
+      <li class="nu"><i class="foer">Fra 18. november kl. 10</i><i class="efter">Nu</i><b>Skriv jer op her</b><span>Spillere og dage. Du får et tilmeldingsnummer, som vi bruger til at finde jeres betaling.</span></li>
       <li><i>Inden 48 timer</i><b>Betal 500 kr. pr. spiller</b><span>I ForeningLet, klubbens medlems- og betalingssystem, med MobilePay. Brug samme mail og mobilnummer som her, og skriv tilmeldingsnummeret. Betal gerne med det samme. Fristen er 48 timer, og er der ikke betalt inden da, tager vi tilmeldingen af listen.</span></li>
-      <li><i>10. december</i><b>Vi sætter holdene</b><span>Primært efter alder, niveau, dage og frivillighed.</span></li>
+      <li><i>10. december</i><b>Vi sætter holdene</b><span>Primært efter alder, niveau og dage.</span></li>
       <li><i>Senest 15. december</i><b>I får svar</b><span>Får I plads, får I det præcise tidspunkt og har to dage til at betale første kvartal i ForeningLet. Depositummet trækkes fra. Ellers går pladsen videre til en anden på listen. Får I ikke plads, får I depositummet tilbage senest to uger efter svaret og kan komme på venteliste, hvis der bliver en plads senere. Siger I nej til en plads på en dag, I har valgt, beholder klubben depositummet.</span></li>
     </ol>
-    <p class="graa" style="font-size:15px;margin-top:18px">I tvivl om holdet? <a href="#hold">Se hold, tider og priser lige herunder</a>.</p>
+    </details>
+    <p class="graa" style="font-size:15px;margin-top:18px">I tvivl om holdet? <a href="#hold">Se hold, tider og priser lige herunder</a>.<br>Voksen og helt ny, eller 60+ og vil spille i dagtimerne? <a href="#andre">Se listerne uden depositum</a>.</p>
   </div>
 
   <!-- Før åbningen: besked på mail (Lars 12. november 2026 kl. 13.11). Formularen nedenfor vises fra 18. november kl. 10 -->
@@ -413,52 +420,18 @@ html:not(.aaben) .efter{display:none!important}
     </div>
 
     <div data-trin="2" hidden>
-      <h3>2. Kontakt og frivillighed</h3>
-      <label class="lb" for="kNavn" id="kNavnLb">Dit navn (forælder eller den, der skriver op)</label><input type="text" id="kNavn" autocomplete="name">
+      <h3>2. Kontakt</h3>
+      <label class="lb" for="kNavn" id="kNavnLb">Dit navn (forælder eller den, der tilmelder)</label><input type="text" id="kNavn" autocomplete="name">
       <div class="pv-to2">
         <div><label class="lb" for="kMail">Mail</label><input type="email" id="kMail" autocomplete="email" placeholder="navn@eksempel.dk"></div>
         <div><label class="lb" for="kMobil">Mobil</label><input type="tel" id="kMobil" autocomplete="tel" placeholder="20 00 00 00"></div>
       </div>
-      <fieldset><legend>Er I medlem af RTK?</legend>
-        <div class="pv-vg">
-          <label><input type="radio" name="medlem" value="ja"><span>Ja</span></label>
-          <label><input type="radio" name="medlem" value="nej"><span>Nej</span></label>
-          <label><input type="radio" name="medlem" value="vedikke"><span>Ved ikke</span></label>
-        </div>
-      </fieldset>
-      <fieldset><legend>Hvordan kan I give en hånd, hvis I får plads?</legend>
-        <div class="graa" style="font-size:13px;margin:-2px 0 8px">Vælg det, I har lyst til. Det behøver ikke være meget.</div>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="arrangementer"><span>Hjælpe ved arrangementer og camps</span></label>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="hjaelpetraener"><span>Være hjælpetræner</span></label>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="foraelder"><span>Forælder på holdet som støtte for træneren</span></label>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="praktisk"><span>Kørsel og praktisk (bolde, baner i Darup)</span></label>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="kommunikation"><span>Foto, sociale medier og kommunikation</span></label>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="sponsorer"><span>Sponsorer og netværk</span></label>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="padelcircle"><span>Være med i RTK Padelcircle, en gruppe frivillige, der vil løfte padel i klubben</span></label>
-        <label class="pv-cb"><input type="checkbox" name="hjaelp" value="baner"><span>Banevedligehold</span></label>
-      </fieldset>
-      <fieldset><legend>Hvem giver hånden?</legend>
-        <div class="pv-vg">
-          <label><input type="checkbox" name="hvemHjaelper" value="spiller"><span>Spilleren</span></label>
-          <label><input type="checkbox" name="hvemHjaelper" value="foraelder"><span>Forælder</span></label>
-          <label><input type="checkbox" name="hvemHjaelper" value="anden"><span>Anden voksen</span></label>
-        </div>
-      </fieldset>
-      <fieldset><legend>Hvor ofte, cirka?</legend>
-        <div class="pv-vg">
-          <label><input type="radio" name="hyppighed" value="halvaar"><span>Et par gange pr. halvår</span></label>
-          <label><input type="radio" name="hyppighed" value="maaned"><span>Månedligt</span></label>
-          <label><input type="radio" name="hyppighed" value="uge"><span>Ugentligt</span></label>
-        </div>
-      </fieldset>
-      <label class="lb" for="kAndet">Andet, eller fortæl lidt mere</label>
-      <textarea id="kAndet" maxlength="600" placeholder="Fx noget I er gode til, eller et ønske til holdet"></textarea>
+      <!-- Medlem af RTK, frivillighed, fritekst og camps er taget ud af formularen (Lars 4. december 2026 kl. 11.20). Motoren tager imod tomme felter -->
       <div class="pv-honning" aria-hidden="true"><label>Lad dette felt være tomt <input type="text" id="kWeb" tabindex="-1" autocomplete="off"></label></div>
       <div style="margin-top:18px">
-        <label class="pv-cb"><input type="checkbox" id="kForpligt"><span>Vi vil gerne give en hånd, hvis vi får plads</span></label>
         <label class="pv-cb"><input type="checkbox" id="kPrivat"><span>Jeg har læst, <a href="privatliv.html?side=padel&amp;sprog=da" target="_blank" rel="noopener">hvordan RTK bruger oplysningerne</a></span></label>
-        <label class="pv-cb"><input type="checkbox" id="kCamps"><span>Fortæl mig om camps og andre tilbud, hvis der ikke er plads</span></label>
       </div>
+      <div class="graa" style="font-size:13px;margin-top:10px">Når du har skrevet jer op, får du et tilmeldingsnummer og linket til depositum i ForeningLet.</div>
       <div class="pv-fejl" id="fejl2" role="alert"></div>
       <button type="submit" class="knap" id="send">Skriv dig op</button>
       <button type="button" class="pv-tilbage" data-videre="1">Tilbage</button>
@@ -473,6 +446,8 @@ html:not(.aaben) .efter{display:none!important}
       <a class="knap" id="betal" href="#" target="_blank" rel="noopener">Betal i ForeningLet</a>
       <div class="graa" style="font-size:14px;margin-top:10px">Det tager et minut. Skriv navn, mail, mobil og tilmeldingsnummeret. Linket står også i den mail, du får.</div>
       <div class="pv-nu" id="nuBoks"><b>Det sker nu</b><ul><li><b>10. december</b> lukker forhåndstilmeldingen, og vi sætter holdene.</li><li><b>Senest 15. december</b> får I svar. Får I plads, får I det præcise tidspunkt og har to dage til at betale første kvartal i ForeningLet. Depositummet trækkes fra. Er I ikke medlemmer, melder I jer ind i ForeningLet samtidig.</li><li><b>Får I ikke plads</b>, får I depositummet tilbage senest to uger efter svaret og kan komme på venteliste.</li><li><b>Siger I nej</b> til en plads på en dag, I har valgt, beholder klubben depositummet.</li></ul></div>
+      <!-- Camps spørges der om her, efter tilmeldingen er sendt (Lars 4. december 2026 kl. 14.18) -->
+      <div id="campsBoks" style="margin-top:16px"><label class="pv-cb"><input type="checkbox" id="tCamps"><span>Fortæl mig om camps og andre tilbud, hvis der ikke er plads</span></label><div class="graa" id="campsOk" style="font-size:13px;min-height:18px" aria-live="polite"></div></div>
       <div class="pv-test" id="testnote" hidden>Arrangementet i ForeningLet er ikke oprettet endnu. Du får linket på mail, så snart det er klar.</div>
     </div>
   </form>
@@ -634,7 +609,7 @@ html:not(.aaben) .efter{display:none!important}
   <div>
     <div class="kick">Et fælles projekt</div>
     <h2>Vi bygger det sammen</h2>
-    <p>Vi er en klub, der bygger på frivillige. Det er derfor, vi kan holde prisen nede, så alle kan være med. Vi håber, at alle vil give en hånd, hvis de får plads. Det kan være spilleren selv, en forælder eller en anden i familien, og det behøver ikke være meget. Fortæl os i tilmeldingen, hvad I har lyst til at hjælpe med. Det tæller med, når vi sætter holdene.</p>
+    <p>Vi er en klub, der bygger på frivillige. Det er derfor, vi kan holde prisen nede, så alle kan være med. Vi håber, at alle vil give en hånd, hvis de får plads. Det kan være spilleren selv, en forælder eller en anden i familien, og det behøver ikke være meget. Når holdene er sat, spørger vi, hvad I har lyst til at hjælpe med.</p>
     <div class="pv-chips"><span>Hjælpe ved arrangementer og camps</span><span>Være hjælpetræner</span><span>Forælder på holdet som støtte for træneren</span><span>Kørsel og praktisk</span><span>Foto og sociale medier</span><span>Sponsorer og netværk</span><span>RTK Padelcircle, frivillige der løfter padel i klubben</span></div>
   </div>
   <div class="pv-foto" style="background-image:url(billeder/padel/hold.jpg);min-height:560px;background-position:center 30%" role="img" aria-label="Spillere og træner slår battene sammen over nettet hos PadelPit"><div class="maerke"><b>RTK, et stærkt fællesskab</b></div></div>
@@ -652,7 +627,7 @@ html:not(.aaben) .efter{display:none!important}
       <details><summary><b>Hvorfor et depositum?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Så vi ved, hvem der er klar til at være med, og kan sætte holdene, før træningen starter i januar. Depositummet er 500 kr. pr. spiller og trækkes fra prisen, når I får plads.</span></details>
       <details><summary><b>Hvad hvis vi ikke når at betale depositum?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Betal gerne med det samme. Fristen er 48 timer. Er der ikke betalt inden da, tager vi tilmeldingen af listen og sender en mail om det. Så kan I skrive jer op igen.</span></details>
       <details><summary><b>Hvorfor skal vi bruge samme mail og mobil i ForeningLet?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Tilmeldingen her og betalingen i ForeningLet er to systemer. Vi finder jeres betaling ud fra tilmeldingsnummeret, mailen og mobilnummeret. Bruger I de samme, er I sikre på at blive fundet.</span></details>
-      <details><summary><b>Hvordan bliver holdene sat?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Primært efter alder, niveau, de dage I kan, og frivillighed. Alle får svar senest 15. december.</span></details>
+      <details><summary><b>Hvordan bliver holdene sat?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Primært efter alder, niveau og de dage I kan. Alle får svar senest 15. december.</span></details>
       <details><summary><b>Kan vi vælge dag?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">I fortæller, hvilke dage I kan. Hvilke hold der træner om lørdagen, afhænger af tilmeldingerne. Kan I begge dage, er chancen større. Det præcise tidspunkt får I sammen med pladsen.</span></details>
     </div>
     <div class="kol">
@@ -731,7 +706,7 @@ html:not(.aaben) .efter{display:none!important}
 <script src="konfig.js?v=869b7a78d104"></script>
 <script>window.RTK_SPROG_STANDARD = 'da';</script>
 <script src="sprog.js?v=889007325426"></script>
-<script src="padel_en.js?v=1657f333303a"></script>
+<script src="padel_en.js?v=a338b62639e7"></script>
 <script>
 // Sproget (sprog.js) og små ord, der sættes sammen med navne (12. november 2026)
 window.sprogNu = function () { return (window.RTK_SPROG && window.RTK_SPROG.sprog) || 'da'; };
@@ -882,8 +857,7 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
       '<legend class="lb">Spiller ' + n + '</legend>' +
       (n > 1 ? '<button type="button" class="fjern">Fjern</button>' : '') +
       '<label class="lb" for="sNavn' + n + '">Navn</label><input type="text" id="sNavn' + n + '" data-f="navn" autocomplete="off">' +
-      '<div class="pv-to2"><div><label class="lb" for="sFoed' + n + '">Fødselsdato</label><input type="date" id="sFoed' + n + '" data-f="foed" min="1930-01-01" max="2019-12-31"></div>' +
-      '<div><label class="lb" for="sKoen' + n + '">Køn (valgfrit)</label><select id="sKoen' + n + '" data-f="koen"><option value="">Vælg</option><option value="k">Pige eller kvinde</option><option value="m">Dreng eller mand</option><option value="x">Ønsker ikke at oplyse</option></select></div></div>' +
+      '<label class="lb" for="sFoed' + n + '">Fødselsdato</label><input type="date" id="sFoed' + n + '" data-f="foed" min="1930-01-01" max="2019-12-31">' +
       '<div class="lb">Har spilleren prøvet padel?</div><div class="pv-vg">' +
       ['Aldrig', 'Lidt', 'Spiller jævnligt'].map(function (t, i) {
         return '<label><input type="radio" name="erf' + n + '" value="' + i + '"><span>' + t + '</span></label>';
@@ -899,6 +873,7 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
       '<label><input type="checkbox" name="hv' + n + '" value="junior"><span>Junior, 1 time, 595 kr.</span></label>' +
       '<label><input type="checkbox" name="hv' + n + '" value="juniorplus"><span>Junior+, 1,5 time, 875 kr.</span></label></div>' +
       '<div class="graa" style="font-size:13px;margin-top:6px">Prisen er pr. kvartal.</div></div>' +
+      '<label class="lb" for="sKoen' + n + '">Køn (valgfrit)</label><select id="sKoen' + n + '" data-f="koen"><option value="">Vælg</option><option value="k">Pige eller kvinde</option><option value="m">Dreng eller mand</option><option value="x">Ønsker ikke at oplyse</option></select>' +
       '<div class="hold" aria-live="polite"></div>' +
       '<div class="seniorhint graa" hidden>Vil du hellere spille på hverdage i dagtimerne? Se listen for <a href="#andre" data-liste="senior">Seniorpadel (60+)</a>.</div>';
     liste.appendChild(d);
@@ -975,7 +950,7 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
   document.getElementById('hvem').addEventListener('change', function () {
     var v = valgt('hvem')[0];
     if (v === 'begge' && liste.children.length < 2) nySpiller();
-    document.getElementById('kNavnLb').textContent = v === 'mig' ? 'Dit navn' : 'Dit navn (forælder eller den, der skriver op)';
+    document.getElementById('kNavnLb').textContent = v === 'mig' ? 'Dit navn' : 'Dit navn (forælder eller den, der tilmelder)';
   });
 
   form.addEventListener('click', function (e) {
@@ -1011,8 +986,8 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
       hvem: valgt('hvem')[0], spillere: spillere(), dage: alleDage(spillere()),
       kontakt: { navn: navn, mail: mail, mobil: mobil }, medlem: valgt('medlem')[0] || '',
       hjaelp: valgt('hjaelp'), hvemHjaelper: valgt('hvemHjaelper'), hyppighed: valgt('hyppighed')[0] || '',
-      andet: document.getElementById('kAndet').value.trim(), forventning: document.getElementById('kForpligt').checked,
-      camps: document.getElementById('kCamps').checked, privat: true, kilde: kilde, web: document.getElementById('kWeb').value
+      andet: '', forventning: false,
+      camps: false, privat: true, kilde: kilde, web: document.getElementById('kWeb').value
     };
     window.__venteliste = data;
     var svar;
@@ -1039,7 +1014,19 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     document.getElementById('testnote').hidden = !(betaling && !svar.betal);
     if (il.length) document.getElementById('takT').innerHTML += (vl.length ? '<br>' : ' ') + 'På den liste er der intet at betale, og du binder dig ikke. Vi skriver til dig, når vi starter initiativet, eller hvis der bliver plads på et hold, du kan passe ind i. Du bestemmer selv, om du vil blive stående på listen eller af den. Har du spørgsmål eller vil af listen, så <a href="#skriv">skriv til os</a>.';
     window.__venteliste = data;
+    campsNr = nr; campsMail = mail; document.getElementById('tCamps').checked = false; document.getElementById('campsOk').textContent = '';
+    document.getElementById('campsBoks').hidden = !betaling;
     vis(3);
+  });
+
+  // Camps-fluebenet på takkesiden gemmes på tilmeldingen med nummer og mail (Lars 4. december 2026 kl. 14.18)
+  var campsNr = '', campsMail = '';
+  document.getElementById('tCamps').addEventListener('change', async function () {
+    var cb = this, ok = document.getElementById('campsOk'), oensket = cb.checked;
+    cb.disabled = true; ok.textContent = '';
+    try { await motor('ventelisteCamps', { nr: campsNr, mail: campsMail, camps: oensket, sprog: sprogNu() }, nyId()); ok.textContent = 'Gemt.'; }
+    catch (err) { cb.checked = !oensket; ok.textContent = 'Det blev ikke gemt. Prøv igen.'; }
+    cb.disabled = false;
   });
 
   document.getElementById('kopi').addEventListener('click', function () {

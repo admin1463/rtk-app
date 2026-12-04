@@ -130,8 +130,8 @@
     // Vi bygger det sammen
     'Et fælles projekt': 'A shared project',
     'Vi bygger det sammen': 'We build it together',
-    'Vi er en klub, der bygger på frivillige. Det er derfor, vi kan holde prisen nede, så alle kan være med. Vi håber, at alle vil give en hånd, hvis de får plads. Det kan være spilleren selv, en forælder eller en anden i familien, og det behøver ikke være meget. Fortæl os i tilmeldingen, hvad I har lyst til at hjælpe med. Det tæller med, når vi sætter holdene.':
-      'We are a club built on volunteers. That is why we can keep the price down so everyone can take part. We hope everyone will lend a hand if they get a place. It can be the player, a parent or someone else in the family, and it doesn\'t have to be much. Tell us in the registration what you would like to help with. It is taken into account when we set the teams.',
+    'Vi er en klub, der bygger på frivillige. Det er derfor, vi kan holde prisen nede, så alle kan være med. Vi håber, at alle vil give en hånd, hvis de får plads. Det kan være spilleren selv, en forælder eller en anden i familien, og det behøver ikke være meget. Når holdene er sat, spørger vi, hvad I har lyst til at hjælpe med.':
+      'We are a club built on volunteers. That is why we can keep the price down so everyone can take part. We hope everyone will lend a hand if they get a place. It can be the player, a parent or someone else in the family, and it doesn\'t have to be much. When the teams are set, we will ask what you would like to help with.',
     'Hjælpe ved arrangementer og camps': 'Help at events and camps',
     'Være hjælpetræner': 'Be an assistant coach',
     'Forælder på holdet som støtte for træneren': 'A parent on the team to support the coach',
@@ -175,6 +175,17 @@
     'Listerne uden depositum': 'The lists without a deposit',
     'er åbne allerede nu.': 'are open now.',
     'Tak': 'Thank you',
+    // Forenklet tilmelding (Lars 4. december 2026 kl. 11.20)
+    'Det tager et par minutter. Skriv alle spillere i familien op på én gang, så får I ét tilmeldingsnummer. Bagefter betaler I 500 kr. pr. spiller i depositum i ForeningLet inden for 48 timer. Der er et begrænset antal pladser, kun 8 til 10 på hvert hold. Tilmeldingen lukker 10. december, og alle får svar senest 15. december.':
+      'It takes a couple of minutes. Sign up all the players in the family at once, and you get one registration number. Afterwards you pay a DKK 500 deposit per player in ForeningLet within 48 hours. Places are limited, only 8 to 10 on each team. Sign-up closes 10 December, and everyone gets an answer by 15 December.',
+    'Sådan foregår det, og vilkår for depositum': 'How it works, and the deposit terms',
+    'Spillere og dage. Du får et tilmeldingsnummer, som vi bruger til at finde jeres betaling.': 'Players and days. You get a registration number that we use to match your payment.',
+    'Primært efter alder, niveau og dage.': 'Mainly by age, level and days.',
+    'Voksen og helt ny, eller 60+ og vil spille i dagtimerne?': 'Adult beginner, or 60+ and want to play during the daytime?',
+    '2. Kontakt': '2. Contact',
+    'Gemt.': 'Saved.', 'Det blev ikke gemt. Prøv igen.': 'It was not saved. Please try again.',
+    'Når du har skrevet jer op, får du et tilmeldingsnummer og linket til depositum i ForeningLet.': 'When you have signed up, you get a registration number and the link to the deposit in ForeningLet.',
+    'Primært efter alder, niveau og de dage I kan. Alle får svar senest 15. december.': 'Mainly by age, level and the days you can play. Everyone gets an answer by 15 December.',
     // Formularen
     '1. Spillerne': '1. The players',
     'Hvem skriver du op?': 'Who are you signing up?',
@@ -186,7 +197,7 @@
       'On Wednesdays Junior trains between 3 and 5.30 pm, Junior+ between 3 and 7 pm and adults between 5 and 7 pm. On Saturdays we train between 9 am and 1 pm. Which teams train on Saturdays depends on the registrations. You get the exact time together with your place. Choose both days for each player if you can, as it improves the chance of getting a place.',
     'Videre': 'Next',
     '2. Kontakt og frivillighed': '2. Contact and volunteering',
-    'Dit navn (forælder eller den, der skriver op)': 'Your name (parent or the person signing up)',
+    'Dit navn (forælder eller den, der tilmelder)': 'Your name (parent or the person signing up)',
     'Mobil': 'Mobile', 'Er I medlem af RTK?': 'Are you a member of RTK?',
     'Ja': 'Yes', 'Nej': 'No', 'Ved ikke': 'Don\'t know',
     'Hvordan kan I give en hånd, hvis I får plads?': 'How could you lend a hand if you get a place?',
