@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="12aa9f27769d">
+<meta name="rtk-version" content="3d62cc6f3ee0">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -59,8 +59,8 @@
 </footer>
 
 <script src="../konfig.js?v=869b7a78d104"></script>
-<script src="../adminpin.js?v=072d3999ca21"></script>
-<script src="../visning.js?v=9cd5651130e5"></script>
+<script src="../adminpin.js?v=77a0b0b4d17a"></script>
+<script src="../visning.js?v=491810b71d5d"></script>
 <script>
 // Personer og roller under Administration (Lars 19. oktober kl. 17.36 til 17.47, mockup godkendt 17.46).
 // Kun administratorer. Medlemskab og stamdata kommer på sigt fra ForeningsLet og rettes ikke her. Roller styres hos os:
@@ -76,7 +76,7 @@ const nyId = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())
 let token = hent('rtk.token') || '';
 let person = null;
 const S = { liste: null, filter: 'alle', sog: '', en: Object.create(null), msg: '', ids: Object.create(null) };
-const NAVNE = { admin: 'Administrator', opstrenger: 'Opstrenger', traener: 'Træner', kaptajn: 'Holdkaptajn', cheftraener: 'Cheftræner', boldansvarlig: 'Boldansvarlig', bogholder: 'Bogholder', koordinator: 'Koordinator', oevrige: 'Øvrige', bestyrelse: 'Bestyrelse' };
+const NAVNE = { admin: 'Administrator', opstrenger: 'Opstrenger', traener: 'Træner', kaptajn: 'Holdkaptajn', cheftraener: 'Cheftræner', boldansvarlig: 'Boldansvarlig', bogholder: 'Bogholder', koordinator: 'Koordinator', oevrige: 'Øvrige', bestyrelse: 'Bestyrelse', proshop: 'Pro shop-hjælper' };
 const FILTRE = [['alle', 'Alle'], ['traener', 'Trænere'], ['opstrenger', 'Opstrengere'], ['oevrige', 'Øvrige'], ['admin', 'Administration'], ['tidligere', 'Tidligere']];
 const FARVER = ['#0F2537', '#0B3D3A', '#5B2A86', '#8A3B12'];
 const STATUS = { tt: ['Mangler', 'v'], aaben: ['Åben', 'v'], sendt: ['Sendt', 'v'], godkendt: ['Godkendt', 'ok'], bestilt: ['Bestilt', 'ok'], leveret: ['Leveret', 'ok'], modtaget: ['Modtaget', 'ok'], bortfaldet: ['Bortfaldet', 'po-graa'] };
@@ -212,7 +212,7 @@ function vPerson(pid, igen) {
   // Pinkode til Administration (Lars 1. november 2026, mockup admin_pinkode.png skærm 4): en anden administrator nulstiller
   if (!mig && p.apin) {
     const ap = p.apin, kl = (t) => datoKort(t) + ' kl. ' + new Date(t).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
-    h += '<h2 class="po-h">' + (adm ? 'Pinkode til Administration' : 'Pinkode til bestyrelsens sider') + '</h2><div class="po-fakta">' + (ap.har
+    h += '<h2 class="po-h">' + ('Pinkode til ' + pinOmr(p)) + '</h2><div class="po-fakta">' + (ap.har
       ? '<div><span>Lavet</span><b>' + esc(datoKort(ap.lavet)) + '</b></div><div><span>Sidst brugt</span><b>' + esc(ap.brugt ? kl(ap.brugt) : '–') + '</b></div>'
       : '<div><span>Status</span><b>Ikke lavet endnu</b></div>') + '</div>';
     if (ap.har) h += '<p class="po-note">Nulstil, hvis ' + esc(p.navn.split(' ')[0]) + ' har glemt den, eller telefonen er væk. Ingen kan se en pinkode.</p><div class="af-chips" style="margin-top:0"><a class="af-chip lille farlig" href="#p/' + encodeURIComponent(p.pid) + '/pinkode">Nulstil pinkoden</a></div>';
@@ -231,11 +231,13 @@ function vPerson(pid, igen) {
   vis(h, igen ? false : (S.msg ? '.msg' : 'h1'));
 }
 
-const GIV = ['traener', 'cheftraener', 'opstrenger', 'boldansvarlig', 'oevrige'];
+// Hvad pinkoden åbner (Lars 10. december 2026: pro shop-hjælperen har også en)
+const pinOmr = (p) => { const r = p.roller || []; return r.indexOf('admin') >= 0 ? 'Administration' : r.indexOf('bestyrelse') >= 0 ? 'bestyrelsens sider' : 'pro shoppen'; };
+const GIV = ['traener', 'cheftraener', 'opstrenger', 'boldansvarlig', 'proshop', 'oevrige'];
 const GIV_TEKST = { traener: 'Tag bolde, Mit arbejdstøj og Privattimer', cheftraener: 'Som træner plus Boldregnskab med forbrug og bestilling',
-  opstrenger: 'Opstrengere: kø, tøm skabet, meld klar og koder til skabene', boldansvarlig: 'Boldregnskab og Mit arbejdstøj', oevrige: 'Kun Mit arbejdstøj, fx banemand' };
+  opstrenger: 'Opstrengere: kø, tøm skabet, meld klar og koder til skabene', boldansvarlig: 'Boldregnskab og Mit arbejdstøj', proshop: 'Hele Pro shop med pinkode, Turneringer og Holdturneringer', oevrige: 'Kun Mit arbejdstøj, fx banemand' };
 const GIV_FELT = { traener: 'felterne Tag bolde, Mit arbejdstøj og Privattimer', cheftraener: 'felterne Boldregnskab, Mit arbejdstøj og Privattimer',
-  opstrenger: 'feltet Opstrengere', boldansvarlig: 'felterne Boldregnskab og Mit arbejdstøj', oevrige: 'feltet Mit arbejdstøj' };
+  opstrenger: 'feltet Opstrengere', boldansvarlig: 'felterne Boldregnskab og Mit arbejdstøj', proshop: 'felterne Pro shop, Turneringer og Holdturneringer', oevrige: 'feltet Mit arbejdstøj' };
 function vGiv(pid, forvalgt) {
   const p = S.en[pid];
   const fornavn = p.navn.split(' ')[0];
@@ -296,7 +298,7 @@ function bekraeft(pid, slags, rolle) {
     punkter.push({ fed: fornavn + ' beholder sit login som medlem.', t: ' Udmeldelse af klubben sker kun i ForeningsLet.' });
     knap = 'Ja, stop ' + fornavn + ' som medarbejder'; grund = true;
   } else if (slags === 'pinkode') {
-    const omr = (p.roller || []).indexOf('admin') >= 0 ? 'Administration' : 'bestyrelsens sider';
+    const omr = pinOmr(p);
     titel = 'Nulstil ' + p.navn + 's pinkode til ' + omr + '?';
     punkter = [fornavn + ' laver en ny pinkode, næste gang ' + omr + ' åbnes.', fornavn + ' logges ud på alle enheder og logger ind igen med en sms-kode.', fornavn + ' får en sms om, at du har nulstillet den.'];
     knap = 'Ja, nulstil pinkoden';
@@ -319,7 +321,7 @@ function bekraeft(pid, slags, rolle) {
       if (slags === 'pinkode') {
         await motor('kerne', 'apinNulstil', { pid }, S.ids[noegle]);
         delete S.ids[noegle];
-        S.msg = p.navn + 's pinkode er nulstillet, og ' + fornavn + ' er logget ud. ' + fornavn + ' logger ind igen og laver en ny pinkode, næste gang ' + ((p.roller || []).indexOf('admin') >= 0 ? 'Administration' : 'bestyrelsens sider') + ' åbnes.'; S.msgType = 'okm'; S.msgRute = '#p/' + encodeURIComponent(pid);
+        S.msg = p.navn + 's pinkode er nulstillet, og ' + fornavn + ' er logget ud. ' + fornavn + ' logger ind igen og laver en ny pinkode, næste gang ' + pinOmr(p) + ' åbnes.'; S.msgType = 'okm'; S.msgRute = '#p/' + encodeURIComponent(pid);
         location.hash = '#p/' + encodeURIComponent(pid);
         return;
       }
@@ -349,8 +351,8 @@ async function hentEn(pid) {
   try {
     const p = await motor('personer', 'en', { pid });
     // Pinkoden vises kun for andre administratorer (Lars 1. november 2026)
-    // Administratorer og bestyrelsen har en pinkode, som en administrator kan nulstille (bestyrelsen 1. november 2026)
-    if ((p.roller || []).some((r) => r === 'admin' || r === 'bestyrelse') && !(person && p.pid === person.id)) { try { p.apin = await motor('kerne', 'apinOm', { pid }); } catch (e) { p.apin = null; } }
+    // Administratorer, bestyrelsen og pro shop-hjælperen har en pinkode, som en administrator kan nulstille (1. november og 10. december 2026)
+    if ((p.roller || []).some((r) => r === 'admin' || r === 'bestyrelse' || r === 'proshop') && !(person && p.pid === person.id)) { try { p.apin = await motor('kerne', 'apinOm', { pid }); } catch (e) { p.apin = null; } }
     S.en[pid] = p;
   }
   catch (err) { if (rute().pid === pid) vis(tilbage() + '<p class="msg err" role="alert">' + esc(err.message) + '</p>', false); return false; }
@@ -388,6 +390,6 @@ if (!token) location.replace('./?til=' + encodeURIComponent('personer.html' + lo
 else { const husket = migHusket(); if (husket) { person = husket; start(); migHent().then((p) => { if ((husket.roller || []).indexOf('admin') >= 0 && (p.roller || []).indexOf('admin') < 0) location.reload(); }).catch(() => {}); } else migHent().then((p) => { person = p; start(); }).catch(() => {}); }
 </script>
 <script src="../velkomst.js?v=0c6d2cc815a7"></script>
-<script src="../ace.js?v=f16258091977"></script>
+<script src="../ace.js?v=8c46fe7cee29"></script>
 </body>
 </html>

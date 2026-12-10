@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="98145116058a">
+<meta name="rtk-version" content="8065179d0527">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -182,6 +182,14 @@ const FELTER = [
   { afsnit: 'admin', navn: 'Pro shop: lager', side: 'proshop.html', ikon: 'shop', ny: true, roller: ['admin'],
     tekst: () => 'Varer på hylden, ordrer og modtagelse, optælling, salg fra MobilePay, svind og lagerværdi.' }
 ];
+// Pro shop-hjælperen (Lars 9. december 2026, Ella): hele Pro shop, Turneringer og Holdturneringer under Dit arbejde. Pro shop med pinkode (10. december)
+FELTER.push(
+  { afsnit: 'arbejde', kun: true, navn: 'Pro shop', side: 'proshop.html', ikon: 'shop', ny: true, roller: ['proshop'],
+    tekst: () => 'Varer på hylden, priser og markedspriser, ordrer og modtagelse, optælling og salg fra MobilePay.' },
+  { afsnit: 'arbejde', kun: true, navn: 'Turneringer', side: 'turneringer.html', ikon: 'pokal', ny: true, roller: ['proshop'],
+    tekst: () => 'Find turneringer til dig selv eller dit hold efter alder og niveau. Gem dine favoritter.' },
+  { afsnit: 'arbejde', kun: true, navn: 'Holdturneringer', side: 'holdturneringer.html', ikon: 'hold', ny: true, roller: ['proshop'],
+    tekst: () => 'Klubbens hold: hvem de møder, hvor og hvornår, stillingen og resultaterne.' });
 const AFSNIT = [['arbejde', 'Dit arbejde', ''], ['bestyrelse', 'Bestyrelsen', 'Overblik over klubbens drift. Kun læse.'], ['admin', 'Administration', 'Kun for klubbens administratorer. Trænere og frivillige ser ikke dette afsnit.']];
 
 const $ = (id) => document.getElementById(id);

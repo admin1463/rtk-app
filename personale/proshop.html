@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="b98c89204e82">
+<meta name="rtk-version" content="59cc2cfdec81">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -22,7 +22,7 @@
     <div class="brand">
       <a class="hjem" href="./" aria-label="Til forsiden" title="Til forsiden"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></a>
       <a class="logo" href="https://roskildetennisklub.dk" target="_blank" rel="noopener" aria-label="Roskilde Tennis Klubs hjemmeside (åbner i ny fane)"><img src="../ikoner/rtk-hvid.png" alt=""></a>
-      <span class="navn titel"><b>Pro shop: lager</b><span>Administration</span></span>
+      <span class="navn titel"><b>Pro shop: lager</b><span id="undertitel">Administration</span></span>
     </div>
   </div>
 </header>
@@ -82,7 +82,7 @@
   <div id="testBanner" class="card hidden" style="padding:10px 14px;font-size:14px;background:var(--soft);color:var(--muted)">Testmiljø med opdigtede data.</div>
   <div id="omraade" class="hidden">
     <div class="who"><span id="hvem"></span><button class="ghost small" id="logud" type="button">Log ud</button></div>
-    <div id="ikkeAdmin" class="card hidden"><b>Kun for administratorer</b><p class="hint">Pro shoppens lager, ordrer, optælling, salg og markedspriser.</p></div>
+    <div id="ikkeAdmin" class="card hidden"><b>Kun for administratorer og pro shop-hjælpere</b><p class="hint">Pro shoppens lager, ordrer, optælling, salg og markedspriser.</p></div>
     <div id="indhold" class="hidden">
       <div class="tabs" role="tablist" id="faner">
         <button type="button" role="tab" data-fane="lager">Lager</button>
@@ -119,7 +119,7 @@
 </footer>
 
 <script src="../konfig.js?v=869b7a78d104"></script>
-<script src="../adminpin.js?v=072d3999ca21"></script>
+<script src="../adminpin.js?v=77a0b0b4d17a"></script>
 <script>
 // Adressen til motoren står i konfig.js (fælles for alle sider)
 const MILJOE = window.RTK_KONFIG.miljoe;
@@ -677,7 +677,10 @@ async function visSalg() {
 function start() {
   $('omraade').classList.remove('hidden');
   $('hvem').textContent = 'Logget ind som ' + person.navn;
-  if ((person.roller || []).indexOf('admin') < 0) { $('ikkeAdmin').classList.remove('hidden'); return; }
+  // Administratorer og pro shop-hjælperen, begge med pinkoden (Lars 9. og 10. december 2026)
+  const r = person.roller || [], adm = r.indexOf('admin') >= 0;
+  if (!adm && r.indexOf('proshop') < 0) { $('ikkeAdmin').classList.remove('hidden'); return; }
+  if (!adm) { $('undertitel').textContent = 'Pro shop-hjælper'; window.RTK_APIN_PRO = true; }
   $('indhold').classList.remove('hidden');
   (window.RTK_APIN ? RTK_APIN.sikr(motor) : Promise.resolve()).then(route).catch((e) => { if (!(e && e.apinAfbrudt)) besked($('hentMsg'), e.message, 'err'); });
 }
@@ -687,6 +690,6 @@ if (!token) location.replace('./?til=proshop.html');
 else { const husket = migHusket(); if (husket) { person = husket; start(); migHent().then((p) => { if (JSON.stringify(husket.roller || []) !== JSON.stringify(p.roller || [])) location.reload(); }).catch(() => {}); } else migHent().then((p) => { person = p; start(); }).catch(() => {}); }
 </script>
 <script src="../velkomst.js?v=0c6d2cc815a7"></script>
-<script src="../ace.js?v=f16258091977"></script>
+<script src="../ace.js?v=8c46fe7cee29"></script>
 </body>
 </html>
