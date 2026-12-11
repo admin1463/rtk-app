@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="ad3d2ba1d85e">
+<meta name="rtk-version" content="bd25c16d6322">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -452,6 +452,8 @@ if (window.RTK_KONFIG && window.RTK_KONFIG.miljoe === 'produktion') {
     hjaelp: 'The club uses data processors to store the data and send emails. They may only use the data as instructed by the club, and the club has data processing agreements with them. Some of them may process data outside the EU. This only happens with the safeguards that data protection rules require.',
     version: '11 December 2026, with the interest list. Approved by the club’s system owner.'
   });
+  // Boksen med versionen vises ikke på padelsiden (Lars 11. december 2026 kl. 13.11)
+  var kort = document.querySelector('.card.kontakt'); if (kort) kort.style.display = 'none';
 })();
 </script>
 <script src="sprog.js?v=889007325426"></script>
