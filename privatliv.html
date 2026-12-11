@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="24a054463443">
+<meta name="rtk-version" content="207260e06d65">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -77,6 +77,15 @@ html:not(.kun-padel) .kun-padel-vis{display:none !important}
       <h2 data-t="padelH"></h2>
       <p data-t="padelIntro"></p>
       <ul>
+        <li data-t="padelI1"></li>
+        <li data-t="padelI2"></li>
+        <li data-t="padelI3"></li>
+        <li data-t="padelI4"></li>
+      </ul>
+      <!-- Interesselisten (11. december 2026). Forhåndstilmeldingen er lukket, men familierne står stadig i systemet -->
+      <h3 data-t="padelForH"></h3>
+      <p data-t="padelForIntro"></p>
+      <ul>
         <li data-t="padel1"></li>
         <li data-t="padel2"></li>
         <li data-t="padel3"></li>
@@ -86,9 +95,11 @@ html:not(.kun-padel) .kun-padel-vis{display:none !important}
         <li data-t="padel7"></li>
         <li data-t="padel8"></li>
         <li data-t="padel9"></li>
+      </ul>
+      <h3 data-t="padelAndetH"></h3>
+      <ul>
         <li data-t="padel10"></li>
         <li data-t="padel11"></li>
-        <li data-t="padel12"></li>
         <li data-t="padel13"></li>
       </ul>
       <p><span data-t="padelSpm"></span> <a href="padel.html#skriv" data-t="padelSpmLink">Spørg os på padelsiden</a>.</p>
@@ -248,7 +259,7 @@ window.TEKSTER = {
     hjaelp: 'Klubben bruger databehandlere til at drive Mit RTK, fx til at opbevare data, sende sms og notifikationer og til AI-hjælperen Ace. De må kun bruge oplysningerne efter klubbens anvisning, og klubben har databehandleraftaler med dem. Nogle af dem kan behandle oplysninger uden for EU. Det sker kun med de garantier, databeskyttelsesreglerne kræver.',
     telefonH: 'På din telefon',
     telefon: 'Mit RTK gemmer dit login, hvem du er (så siden kan gå i gang med det samme), dit valg af sprog, at du har set velkomsten, og i 30 minutter din samtale med Ace. Der er ingen cookies til statistik eller reklame.',
-    spmH: 'Spørgsmål til privatliv', version: 'Udkast 11. november 2026. Version 2 med forhåndstilmeldingen til padel.',
+    spmH: 'Spørgsmål til privatliv', version: 'Opdateret 11. december 2026. Version 3.3 med interesselisten til padel.',
     gem6: 'Ace, klubbens AI-hjælper: se afsnittet om Ace nedenfor.',
     gem7: 'Beskeder: dine valg af beskeder, og om du har sagt ja til nyheder.',
     gem8: 'Personale og frivillige: din rolle, det du registrerer (fx bolde, opstrengninger og privattimer), og for trænere dit valg af arbejdstøj med størrelser og værdien til skatten. Trænere kan selv lave en profil med billede, som medlemmerne kan se.',
@@ -274,22 +285,29 @@ window.TEKSTER = {
     o7: 'Profilkort',
     o7a: 'så længe du er voksent medlem',
     o7b: 'senest efter 13 måneder',
-    padelH: 'Forhåndstilmelding til padel',
-    padelIntro: 'Når du tilmelder dig eller dine børn på forhånd til padelholdene på mitrtk.dk/padel, gemmer klubben det, du skriver. Du behøver ikke være medlem eller logge ind. Det er forælderen eller en anden voksen, der skriver børn op og får mailene.',
+    padelH: 'Padel: interesselisten og tilmeldingen',
+    padelI1: 'Interesselisten: dit navn og din mail, og for hver spiller alder, køn og padelniveau samt din kommentar. Der gemmes ingen navne på spillerne. Køn er frivilligt. Har linket til siden et kampagnenavn, gemmer vi det for at se, hvilke opslag der virker.',
+    padelI2: 'Hvorfor: for at sende dig nyheder om padel i RTK, fx åbent hus, holdene og tilmeldingen, og for at se, hvilke hold der er brug for. Du har sagt ja til nyhederne med et flueben, og det gemmes med tidspunktet.',
+    padelI3: 'Hvem ser det: kun Styregruppen for padel, Padel Team og klubbens administratorer. Oplysningerne gives ikke videre, heller ikke til klubbens partnere.',
+    padelI4: 'Hvor længe: vil du af listen, så skriv til sportschef@roskildetennisklub.dk, så sletter vi dig senest en måned efter. Ellers sletter vi oplysningerne senest 12 måneder efter, at du skrev dig op.',
+    padelForH: 'Forhåndstilmeldingen (åben 18. november til 10. december 2026)',
+    padelForIntro: 'De familier, der tilmeldte sig, står stadig i systemet. For dem gælder dette:',
+    padelAndetH: 'Også på padelsiden',
+    padelIntro: 'Når du skriver dig eller din familie på interesselisten til klubpadel på rtkpadel.dk eller mitrtk.dk/padel, gemmer klubben det, du skriver. Du behøver ikke være medlem eller logge ind. Det er en forælder eller en anden voksen, der skriver børn op og får mailene.',
     padel1: 'Om spillerne: navn, fødselsdato, køn, hvor meget de har spillet, og det, du skriver om niveau. Køn er frivilligt og bruges kun, når vi sammensætter holdene. Ud fra fødselsdatoen finder vi det hold, der passer til alderen pr. 1. januar 2027.',
     padel2: 'Om dig, der skriver op: navn, mail og mobilnummer, om I er medlem af klubben, hvilke dage I kan, hvordan I vil give en hånd og hvor ofte, og det, du skriver i fritekst. Ud fra det, I krydser af om frivillighed, giver vi tilmeldingen fra 0 til 3 stjerner, som tæller med, når vi sætter holdene.',
     padel3: 'Hvorfor: for at holde styr på tilmeldingerne, sætte holdene, finde jeres betaling af depositum og skrive til jer om pladsen. Depositummet betales i klubbens medlems- og betalingssystem, og vi finder betalingen ud fra tilmeldingsnummeret, mailen og mobilnummeret.',
     padel4: 'Hvem ser det: kun Styregruppen for padel, Padel Team og klubbens administratorer. Oplysningerne gives ikke videre, heller ikke til klubbens partnere. Når nogen ændrer en tilmelding, fx sætter en spiller på et hold, gemmes det med navnet på den, der gjorde det.',
     padel5: 'Mails: du får en kvittering med det samme og senere en mail om pladsen. Bliver depositummet ikke betalt, får du en mail om, at tilmeldingen er taget af listen. Har du sat flueben ved camps og andre tilbud, kan vi skrive til dig om dem, hvis der ikke er plads.',
     padel10: 'Spørg os: skriver du til os på padelsiden, sendes dit navn, din mail, dit mobilnummer (hvis du skriver det) og dit spørgsmål til klubbens sportschef, så vi kan svare dig. Det gemmes som andre henvendelser og slettes efter 12 måneder.',
-    padel6: 'Listerne uden depositum (Voksen og helt ny og Seniorpadel (60+)): navn, fødselsår, mail, mobilnummer, hvor meget du har spillet, og det, du skriver. Vi bruger det kun til at skrive til dig, når der bliver en plads ledig, eller når vi starter noget nyt, du kan passe ind i.',
+    padel6: 'Listerne uden depositum (Voksen og helt ny og Seniorpadel (60+)): navn, fødselsår, mail, mobilnummer, hvor meget du har spillet, og det, du skriver. Vi bruger det kun til at skrive til dig, når der bliver en plads ledig, eller når vi starter noget nyt, du kan passe ind i. Listerne er lukket for nye fra 11. december 2026, og de, der står på dem, kontakter vi.',
     padel7: 'Hvor du kom fra: har linket til siden et kampagnenavn, gemmer vi det med tilmeldingen. Vi bruger det kun til at se, hvilke opslag der virker. Siden bruger ingen cookies. For at stoppe misbrug tæller vi i en time, hvor mange tilmeldinger der kommer fra den samme mail, ud fra en forkortet kode af mailen.',
     padel8: 'Hvor længe: tilmeldingerne slettes senest 12 måneder efter, at holdene er sat. Indtil da kan I stå på venteliste uden depositum, hvis der bliver en plads senere. På listerne uden depositum står du, så længe du vil. Beder du om at komme af listen, sletter vi dig senest en måned efter. Får I plads og melder jer ind, gælder klubbens privatlivspolitik for medlemskabet.',
     padel9: 'Betalinger: depositummet, og at det er betalt tilbage, står i klubbens regnskab. Det gemmes efter bogføringsreglerne, også efter at tilmeldingerne er slettet.',
     padel13: 'Statistik: siden tæller anonymt besøg, og hvad der bliver brugt, fx hvor langt ned man scroller, om man ser videoen eller åbner spørgsmål og svar, og hvilken hjemmeside eller hvilket kampagnenavn man kom fra (kun navnet på hjemmesiden, aldrig hele adressen). Der bruges ingen cookies, og intet gemmes i din browser. Vi gemmer ikke din IP-adresse, og tallene kan ikke føres tilbage til dig. Rækkerne slettes efter 13 måneder.',
     padel12: 'Interesselisten: skriver du dig på interesselisten til padel, gemmer vi dit navn, din mail og hvor du kom fra. Vi bruger det til en kort bekræftelse og til nyheder om padel i RTK, fx åbent hus, holdene og tilmeldingen. Det har du sagt ja til med et flueben. Vil du af listen, så skriv til sportschef@roskildetennisklub.dk, så sletter vi dig. Ellers sletter vi oplysningerne senest 12 måneder efter, at du skrev dig op.',
     padel11: 'Ace på padelsiden: Ace er klubbens AI-hjælper. Dit spørgsmål sendes til en AI-tjeneste, som laver svaret. Vi sender ikke dit navn med, og mails og telefonnumre i spørgsmålet skjules. Spørgsmål og svar gemmes uden navn i 90 dage. Skriv ikke personlige oplysninger til Ace.',
-    padelSpm: 'Spørgsmål om forhåndstilmeldingen? Skriv til os under', padelSpmLink: 'Spørg os på padelsiden',
+    padelSpm: 'Spørgsmål om interesselisten eller tilmeldingen? Skriv til os under', padelSpmLink: 'Spørg os på padelsiden',
     o8: 'Forhåndstilmelding til padel', o8a: 'så længe I er tilmeldt, også hvis I bliver stående på venteliste uden plads', o8b: 'senest 12 måneder efter, at holdene er sat',
     o9: 'Lister uden depositum til padel', o9a: 'så længe du vil stå på listen', o9b: 'senest en måned efter, at du har bedt om at komme af listen',
     partnere: 'Officielle partnere', test: 'Testversion. Data er opdigtede.', privatliv: 'Privatliv'
@@ -324,7 +342,7 @@ window.TEKSTER = {
     hjaelp: 'The club uses data processors to run Mit RTK, for example to store data, send text messages and notifications, and for the AI assistant Ace. They may only use the data as instructed by the club, and the club has data processing agreements with them. Some of them may process data outside the EU. This only happens with the safeguards that data protection rules require.',
     telefonH: 'On your phone',
     telefon: 'Mit RTK stores your login, who you are (so the page can start straight away), your choice of language, that you have seen the welcome and, for 30 minutes, your conversation with Ace. There are no cookies for statistics or advertising.',
-    spmH: 'Questions about privacy', version: 'Draft 11 November 2026. Version 2 with padel pre-registration.',
+    spmH: 'Questions about privacy', version: 'Updated 11 December 2026. Version 3.3 with the padel interest list.',
     gem6: 'Ace, the club’s AI assistant: see the section about Ace below.',
     gem7: 'Messages: your message choices and whether you have said yes to news.',
     gem8: 'Staff and volunteers: your role, what you register (for example balls, stringing and private lessons), and for coaches your choice of work clothing with sizes and the value for tax purposes. Coaches can create a profile with a photo that members can see.',
@@ -350,8 +368,15 @@ window.TEKSTER = {
     o7: 'Profile card',
     o7a: 'as long as you are an adult member',
     o7b: 'within 13 months',
-    padelH: 'Padel pre-registration',
-    padelIntro: 'When you pre-register yourself or your children for the padel teams at mitrtk.dk/padel, the club stores what you write. You do not need to be a member or log in. Children are signed up by a parent or another adult, who also receives the emails.',
+    padelH: 'Padel: the interest list and sign-up',
+    padelI1: 'The interest list: your name and email, and for each player their age, gender and padel level, plus your comment. No player names are stored. Gender is optional. If the link to the page has a campaign name, we store it to see which posts work.',
+    padelI2: 'Why: to send you news about padel at RTK, e.g. open house, the teams and sign-up, and to see which teams are needed. You agreed to the news with a tick, and this is stored with the time.',
+    padelI3: 'Who sees it: only the padel Steering Group, Padel Team and the club administrators. The information is not passed on, not even to the club’s partners.',
+    padelI4: 'How long: if you want to leave the list, write to sportschef@roskildetennisklub.dk and we will delete you within a month. Otherwise we delete the information no later than 12 months after you signed up.',
+    padelForH: 'Pre-registration (open 18 November to 10 December 2026)',
+    padelForIntro: 'The families who signed up are still in the system. For them, the following applies:',
+    padelAndetH: 'Also on the padel page',
+    padelIntro: 'When you put yourself or your family on the interest list for club padel at rtkpadel.dk or mitrtk.dk/padel, the club stores what you write. You do not need to be a member or log in. Children are signed up by a parent or another adult, who also receives the emails.',
     padel1: 'About the players: name, date of birth, gender, how much they have played and what you write about their level. Gender is optional and is only used when we put the teams together. We use the date of birth to find the team that matches the age on 1 January 2027.',
     padel2: 'About you, the person signing up: name, email and mobile number, whether you are members of the club, which days you can play, how you would like to help and how often, and what you write in the free text. Based on what you tick about volunteering, we give the sign-up 0 to 3 stars, which count when we set the teams.',
     padel3: 'Why: to keep track of registrations, set the teams, find your deposit payment and write to you about the place. The deposit is paid in the club’s membership and payment system, and we find the payment from the registration number, the email and the mobile number.',
@@ -361,11 +386,11 @@ window.TEKSTER = {
     padel13: 'Statistics: the page counts visits anonymously and what is used, e.g. how far down people scroll, whether they watch the video or open the questions and answers, and which website or campaign name they came from (only the name of the website, never the full address). No cookies are used, and nothing is stored in your browser. We do not store your IP address, and the figures cannot be traced back to you. The rows are deleted after 13 months.',
     padel12: 'Interest list: if you join the padel interest list, we store your name, your email and where you came from. We use it for a short confirmation and for news about padel at RTK, e.g. open house, the teams and sign-up. You have agreed to this with a tick. If you want to leave the list, write to sportschef@roskildetennisklub.dk and we will delete you. Otherwise we delete the information no later than 12 months after you signed up.',
     padel11: 'Ace on the padel page: Ace is the club’s AI assistant. Your question is sent to an AI service, which writes the answer. We do not send your name, and email addresses and phone numbers in the question are hidden. Questions and answers are kept without names for 90 days. Do not write personal information to Ace.',
-    padel6: 'The lists without a deposit (Adult beginners, and Senior padel (60+)): name, year of birth, email, mobile number, how much you have played and what you write. We only use it to write to you when a place becomes available or when we start something new that might suit you.',
+    padel6: 'The lists without a deposit (Adult beginners, and Senior padel (60+)): name, year of birth, email, mobile number, how much you have played and what you write. We only use it to write to you when a place becomes available or when we start something new that might suit you. The lists are closed to new sign-ups from 11 December 2026, and we will contact those on them.',
     padel7: 'Where you came from: if the link to the page has a campaign name, we save it with the sign-up. We only use it to see which posts work. The page uses no cookies. To stop misuse, we count for one hour how many sign-ups come from the same email, using a shortened code of the email.',
     padel8: 'How long: registrations are deleted within 12 months after the teams have been set. Until then you can stay on the waiting list without a deposit in case a place opens up later. You stay on the lists without a deposit for as long as you want. If you ask to be taken off, we delete you within one month. If you get a place and join, the club’s privacy policy applies to the membership.',
     padel9: 'Payments: the deposit and any refund are recorded in the club’s accounts. They are kept according to the bookkeeping rules, also after the registrations have been deleted.',
-    padelSpm: 'Questions about pre-registration? Write to us under', padelSpmLink: 'Ask us on the padel page',
+    padelSpm: 'Questions about the interest list or sign-up? Write to us under', padelSpmLink: 'Ask us on the padel page',
     o8: 'Padel pre-registration', o8a: 'as long as you are registered, also if you stay on the waiting list without a place', o8b: 'within 12 months after the teams are set',
     o9: 'Padel lists without a deposit', o9a: 'as long as you want to be on the list', o9b: 'within one month after you ask to be taken off',
     partnere: 'Official partners', test: 'Test version. All data is fictitious.', privatliv: 'Privacy'
@@ -382,14 +407,14 @@ if (window.RTK_KONFIG && window.RTK_KONFIG.miljoe === 'produktion') {
     gem8: 'Personale og frivillige: din rolle, det du registrerer (fx bolde og opstrengninger), og for trænere dit valg af arbejdstøj med størrelser og værdien til skatten.',
     hjaelp: 'Klubben bruger databehandlere til at drive Mit RTK, fx til at opbevare data og sende sms og mails. De må kun bruge oplysningerne efter klubbens anvisning, og klubben har databehandleraftaler med dem. Nogle af dem kan behandle oplysninger uden for EU. Det sker kun med de garantier, databeskyttelsesreglerne kræver.',
     telefon: 'Mit RTK gemmer dit login, hvem du er (så siden kan gå i gang med det samme), dit valg af sprog og at du har set velkomsten. Der er ingen cookies til statistik eller reklame.',
-    version: '25. november 2026. Version 3.2 med turneringer og padel for personale og frivillige.'
+    version: '11. december 2026. Version 3.3 med interesselisten til padel, turneringer og padel for personale og frivillige.'
   });
   Object.assign(window.TEKSTER.en, {
     gem1: 'Login for staff and volunteers: your name, your mobile number and possibly your email. You log in with a code sent by text message, and your phone remembers your login for up to 30 days.',
     gem8: 'Staff and volunteers: your role, what you register (for example balls and stringings), and for coaches your choice of work clothing with sizes and the value for tax purposes.',
     hjaelp: 'The club uses data processors to run Mit RTK, for example to store data and send text messages and emails. They may only use the data as instructed by the club, and the club has data processing agreements with them. Some of them may process data outside the EU. This only happens with the safeguards that data protection rules require.',
     telefon: 'Mit RTK stores your login, who you are (so the page can start straight away), your choice of language and that you have seen the welcome. There are no cookies for statistics or advertising.',
-    version: '25 November 2026. Version 3.2 with tournaments and padel for staff and volunteers.'
+    version: '11 December 2026. Version 3.3 with the padel interest list, tournaments and padel for staff and volunteers.'
   });
   document.addEventListener('DOMContentLoaded', function () {
     var skjul = function (e) { if (e) e.style.display = 'none'; };
