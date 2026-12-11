@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="2d7f81c678e7">
+<meta name="rtk-version" content="e72fe06ee575">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="rtk.css?v=cc78992e33b4">
 <script>
-/* Forhåndstilmeldingen åbner onsdag 18. november 2026 kl. 10 (Lars 12. november 2026 kl. 13.11, rykket af Lars 17. november 2026 kl. 06.22, fordi betalingsmodulet i ForeningLet er forsinket). På test kan ?aaben=1 eller ?aaben=0 vise den anden tilstand */
-(function () { var a = Date.now() >= Date.parse('2026-11-18T10:00:00+01:00'); var q = /^(localhost|127\.0\.0\.1|test\.mitrtk\.dk)$/.test(location.hostname) && /[?&]aaben=([01])/.exec(location.search); if (q) a = q[1] === '1'; if (a) document.documentElement.classList.add('aaben'); if (/^(www\.)?(mitrtk|rtkpadel)\.dk$/.test(location.hostname)) document.documentElement.classList.add('prod'); })();
+/* Forhåndstilmeldingen åbner onsdag 18. november 2026 kl. 10 (Lars 12. november 2026 kl. 13.11, rykket af Lars 17. november 2026 kl. 06.22, fordi betalingsmodulet i ForeningLet er forsinket). Forhåndstilmeldingen lukkede 10. december 2026 kl. 23.59. Derefter vises interesselisten (Lars 11. december 2026). På test kan ?aaben=1 eller ?aaben=0 vise den anden tilstand */
+(function () { var a = Date.now() >= Date.parse('2026-11-18T10:00:00+01:00') && Date.now() <= Date.parse('2026-12-10T23:59:00+01:00'); var q = /^(localhost|127\.0\.0\.1|test\.mitrtk\.dk)$/.test(location.hostname) && /[?&]aaben=([01])/.exec(location.search); if (q) a = q[1] === '1'; if (a) document.documentElement.classList.add('aaben'); if (/^(www\.)?(mitrtk|rtkpadel)\.dk$/.test(location.hostname)) document.documentElement.classList.add('prod'); })();
 </script>
 <style>
 html.aaben .foer{display:none!important}
@@ -181,6 +181,11 @@ html:not(.aaben) .efter{display:none!important}
 .pv-spiller .hold{margin-top:10px;font-size:14px;font-weight:600;color:var(--court)}
 .pv-spiller .hold.fejl{color:var(--bad)}
 .pv-spiller .fjern{position:absolute;right:12px;top:12px;background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit}
+.pv-form input[type=number]{width:100%;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;font-size:16px;background:#fff;color:#000}
+/* Interesselisten: spillerne med alder og erfaring (Lars 11. december 2026) */
+.pv-form fieldset.pv-ispil{border:0;padding:0;margin:22px 0 6px}.pv-ispil legend{padding:0;margin-bottom:4px}
+.pv-bsp{border-top:1px solid var(--line2);padding-top:10px;margin-top:10px}.pv-bsp:first-child{border-top:0;padding-top:0;margin-top:0}
+.pv-bsp .pv-to2>div{min-width:0}.pv-bsp h4{margin:0 0 2px;font-size:15px}.pv-bsp .pv-fjern{background:none;border:0;padding:0;margin-top:6px;color:var(--teal);font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit}
 .pv-tilfoej{background:none;border:0;padding:0;margin-top:14px;color:var(--pink);font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
 .pv-cb{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px;line-height:1.4;font-weight:500;cursor:pointer}
 /* rtk.css giver alle input min-height 50px og padding. Det skubbede boksen ned under teksten (Lars 12. november 2026) */
@@ -346,14 +351,14 @@ html:not(.aaben) .efter{display:none!important}
 
 <section class="pv-hero">
   <div class="bill" role="img" aria-label="To padelspillere giver hånd og griner på en blå bane"></div>
-  <div class="pv-frist"><span class="foer">Tilmelding åbner</span><span class="efter">Tilmelding lukker</span><b class="foer">18.11</b><b class="efter">10.12</b><span class="foer">kl. 10</span><span class="efter">2026</span>
+  <div class="pv-frist"><span class="foer">Første træning</span><span class="efter">Tilmelding lukker</span><b class="foer">10.02</b><b class="efter">10.12</b><span class="foer">2027</span><span class="efter">2026</span>
     <div class="ur" id="ur" role="timer" aria-label="Tid til forhåndstilmeldingen åbner"><div><b data-n="d">&nbsp;</b><span>dage</span></div><div><b data-n="t">&nbsp;</b><span>timer</span></div><div><b data-n="m">&nbsp;</b><span>min</span></div><div><b data-n="s">&nbsp;</b><span>sek</span></div></div></div>
   <div class="w">
-    <div class="kick">Nyt i Roskilde Tennis Klub · start 13. januar 2027</div>
+    <div class="kick">Nyt i Roskilde Tennis Klub · start 10. februar 2027</div>
     <h1>Padel hele året. <em>Sammen.</em></h1>
     <p>Træning hver uge med trænere, gode makkere og masser af grin. Indendørs hos PadelPit i Roskilde og om sommeren også ude på klubbens baner i Darup ved Dyrskuepladsen. For børn, unge og voksne.</p>
-    <a class="knap foer" href="#tilmeld">Få besked, når vi åbner for tilmeldinger</a><a class="knap efter" href="#tilmeld">Skriv dig op</a>
-    <div class="smaa"><b class="foer">Forhåndstilmeldingen åbner onsdag 18. november kl. 10 · </b>Begrænset antal pladser · Det tager 3 minutter · 500 kr. i depositum pr. spiller, som trækkes fra prisen, eller som I får tilbage, hvis I ikke får plads</div>
+    <a class="knap foer" href="#tilmeld">Skriv dig op som interesseret</a><a class="knap efter" href="#tilmeld">Skriv dig op</a>
+    <div class="smaa"><span class="foer">Gratis og uforpligtende · Åbent hus i januar · Holdene starter 10. februar</span><span class="efter">Begrænset antal pladser · Det tager 3 minutter · 500 kr. i depositum pr. spiller, som trækkes fra prisen, eller som I får tilbage, hvis I ikke får plads</span></div>
   </div>
 </section>
 
@@ -367,11 +372,13 @@ html:not(.aaben) .efter{display:none!important}
 <!-- Tilmeldingen ligger lige under faktabåndet, så den er let at finde nu, hvor der er åbent (Lars 21. november 2026 kl. 10.51). Før lå den lige før spørgsmål og svar (11. november) -->
 <section class="sek pv-tilm" id="tilmeld"><div class="w pv-to">
 <div class="pv-tilm-v">
-    <div class="kick">Forhåndstilmelding 2027</div>
-    <h2 class="foer">Forhåndstilmeldingen åbner onsdag 18. november kl. 10</h2><h2 class="efter">Skriv jer op</h2>
+    <div class="kick"><span class="foer">Interesseliste 2027</span><span class="efter">Forhåndstilmelding 2027</span></div>
+    <h2 class="foer">Skriv dig op som interesseret</h2><h2 class="efter">Skriv jer op</h2>
     <!-- Kort tekst og vilkårene foldet sammen, så formularen kommer hurtigt (Lars 4. december 2026 kl. 11.20) -->
-    <p class="graa">Det tager et par minutter. Skriv alle spillere i familien op på én gang, så får I ét tilmeldingsnummer. Bagefter betaler I 500 kr. pr. spiller i depositum i ForeningLet inden for 48 timer. Der er et begrænset antal pladser, kun 8 til 10 på hvert hold. Tilmeldingen lukker 10. december, og alle får svar senest 15. december.</p>
-    <details class="pv-regn pv-vilk">
+    <!-- Interesselisten light, mens tilmeldingen med depositum er lukket (styregruppen 8. december, Lars 11. december 2026) -->
+    <p class="graa foer">Vi starter holdene onsdag 10. februar 2027. I januar holder vi åbent hus hos PadelPit, hvor hele familien kan prøve padel helt uforpligtende. Skriv dig op her, så får du nyheder fra os om åbent hus, holdene og tilmeldingen.</p>
+    <p class="graa efter">Det tager et par minutter. Skriv alle spillere i familien op på én gang, så får I ét tilmeldingsnummer. Bagefter betaler I 500 kr. pr. spiller i depositum i ForeningLet inden for 48 timer. Der er et begrænset antal pladser, kun 8 til 10 på hvert hold. Tilmeldingen lukker 10. december, og alle får svar senest 15. december.</p>
+    <details class="pv-regn pv-vilk efter">
     <summary><span>Sådan foregår det, og vilkår for depositum</span><span class="plus" aria-hidden="true">+</span></summary>
     <ol class="pv-trinv">
       <li class="nu"><i class="foer">Fra 18. november kl. 10</i><i class="efter">Nu</i><b>Skriv jer op her</b><span>Spillere og dage. Du får et tilmeldingsnummer, som vi bruger til at finde jeres betaling.</span></li>
@@ -380,21 +387,27 @@ html:not(.aaben) .efter{display:none!important}
       <li><i>Senest 15. december</i><b>I får svar</b><span>Får I plads, får I det præcise tidspunkt og har to dage til at betale første kvartal i ForeningLet. Depositummet trækkes fra. Ellers går pladsen videre til en anden på listen. Får I ikke plads, får I depositummet tilbage senest to uger efter svaret og kan komme på venteliste, hvis der bliver en plads senere. Siger I nej til en plads på en dag, I har valgt, beholder klubben depositummet.</span></li>
     </ol>
     </details>
-    <p class="graa" style="font-size:15px;margin-top:18px">I tvivl om holdet? <a href="#hold">Se hold, tider og priser lige herunder</a>.<br>Voksen og helt ny, eller 60+ og vil spille i dagtimerne? <a href="#andre">Se listerne uden depositum</a>.</p>
+    <p class="graa" style="font-size:15px;margin-top:18px">I tvivl om holdet? <a href="#hold">Se hold, tider og priser lige herunder</a>.<span class="efter"><br>Voksen og helt ny, eller 60+ og vil spille i dagtimerne? <a href="#andre">Se listerne uden depositum</a>.</span></p>
   </div>
 
-  <!-- Før åbningen: besked på mail (Lars 12. november 2026 kl. 13.11). Formularen nedenfor vises fra 18. november kl. 10 -->
+  <!-- Interesselisten: navn, mail, ja til nyheder og privatliv (Lars 11. december 2026). Var før "Få besked" (12. november) og bruger stadig handlingen beskedNy -->
   <form class="pv-form foer" id="bform" novalidate>
     <div data-btrin="1">
-      <h3>Få besked, når vi åbner for tilmeldinger</h3>
-      <p class="graa">Skriv dit navn og din mail, så sender vi dig en mail onsdag 18. november kl. 10, når forhåndstilmeldingen åbner. Du binder dig ikke til noget.</p>
-      <label class="lb" for="bNavn">Navn</label><input type="text" id="bNavn" autocomplete="name">
+      <h3>Skriv dig på interesselisten for klubpadel i RTK</h3>
+      <p class="graa">Det er gratis, og I binder jer ikke.</p>
+      <label class="lb" for="bNavn">Dit navn</label><input type="text" id="bNavn" autocomplete="name">
       <label class="lb" for="bMail">Mail</label><input type="email" id="bMail" autocomplete="email" placeholder="navn@eksempel.dk">
+      <fieldset class="pv-ispil"><legend class="lb">Hvem er interesseret i at spille?</legend>
+        <div class="graa" style="font-size:13px;margin-bottom:8px">Skriv alder, køn og padelniveau for hver, der vil spille. Det bruger vi til at se, hvilke hold der er brug for.</div>
+        <div id="bSpillere"></div>
+        <button type="button" class="pv-tilfoej" id="bTilfoej">+ Tilføj en spiller mere</button>
+      </fieldset>
+      <label class="lb" for="bKommentar">Kommentar (valgfrit)</label><textarea id="bKommentar" rows="3" maxlength="400" placeholder="Fx hvilke dage der passer jer, eller at du er 60+ og helst vil spille i dagtimerne"></textarea>
       <div class="pv-honning" aria-hidden="true"><label>Lad dette felt være tomt <input type="text" id="bWeb" tabindex="-1" autocomplete="off"></label></div>
+      <label class="pv-cb"><input type="checkbox" id="bNyheder"><span>Ja tak, I må sende mig nyheder og opdateringer fra RTK om padel</span></label>
       <label class="pv-cb"><input type="checkbox" id="bPrivat"><span>Jeg har læst, <a href="privatliv.html?side=padel&amp;sprog=da" target="_blank" rel="noopener">hvordan RTK bruger oplysningerne</a></span></label>
       <div class="pv-fejl" id="bfejl" role="alert"></div>
-      <button type="submit" class="knap">Giv mig besked</button>
-      <p class="graa" style="font-size:14px;margin-top:14px">Er du voksen og helt ny, eller er du 60+ og vil spille i dagtimerne? <a href="#andre">Listerne uden depositum</a> er åbne allerede nu.</p>
+      <button type="submit" class="knap">Skriv mig op</button>
     </div>
     <div data-btrin="2" hidden><h3 id="bTakH">Tak</h3><p class="pv-kvit" id="bTak"></p></div>
   </form>
@@ -457,17 +470,17 @@ html:not(.aaben) .efter{display:none!important}
 <section class="sek pv-hold" id="hold"><div class="w">
   <div class="kick">Hold og priser</div>
   <h2>Find dit hold</h2>
-  <p class="graa" style="max-width:760px">Første træning er onsdag 13. januar og lørdag 16. januar 2027. Holdene lægges primært efter alder, niveau og de dage, I kan. Det præcise tidspunkt får I sammen med pladsen. Alderen pr. 1. januar 2027 gælder både for hold og udemedlemskab, og 10 til 12-årige vælger selv mellem Junior og Junior+. Passer begge, så sig ja til begge, så finder vi det rigtige efter niveau. Børn og unge, der aldrig har prøvet padel, er meget velkomne. Voksenholdet kræver padelniveau 1,5.</p>
+  <p class="graa" style="max-width:760px">Første træning er onsdag 10. februar og lørdag 13. februar 2027. Holdene lægges primært efter alder, niveau og de dage, I kan. Det præcise tidspunkt får I sammen med pladsen. Alderen pr. 1. januar 2027 gælder både for hold og udemedlemskab, og 10 til 12-årige vælger selv mellem Junior og Junior+. Passer begge, så sig ja til begge, så finder vi det rigtige efter niveau. Børn og unge, der aldrig har prøvet padel, er meget velkomne. Voksenholdet kræver padelniveau 1,5.</p>
   <div class="pv-kort3">
     <div class="pv-kort"><div class="alder">8 til 12 år</div><h3>Junior</h3><div class="tid">1 time om ugen</div><div class="pris">595 kr. <small>pr. kvartal</small></div>
       <ul><li>Onsdag mellem 15 og 17.30 eller lørdag mellem 9 og 13</li><li>Træner med hver gang: en lønnet træner og en frivillig hjælper</li><li>8 til 10 spillere på 2 baner</li></ul></div>
     <div class="pv-kort"><div class="alder">10 til 17 år</div><h3>Junior+</h3><div class="tid">1,5 time om ugen</div><div class="pris">875 kr. <small>pr. kvartal</small></div>
       <ul><li>Onsdag mellem 15 og 19 eller lørdag mellem 9 og 13</li><li>Træner med hver gang</li><li>Delt i to aldersgrupper</li><li>8 til 10 spillere på hvert hold</li><li>Dygtige 16 og 17-årige kan efter aftale spille med de voksne</li></ul></div>
     <div class="pv-kort"><div class="alder">18 år og op</div><h3>Voksen</h3><div class="tid">1,5 time om ugen</div><div class="pris">1.195 kr. <small>pr. kvartal</small></div>
-      <ul><li>Onsdag mellem 17 og 19</li><li>Træner med hver anden gang. De andre gange spiller I frit, fx americano med skiftende makkere. Sådan kan de fleste voksne bedst lide at spille padel.</li><li>Kræver padelniveau 1,5: du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du ikke der endnu, så se <a href="#andre" data-liste="nybegynder">listen for nybegyndere</a></li><li>8 til 10 spillere på 2 baner</li><li>Lørdagshold, hvis der er interesse</li></ul></div>
+      <ul><li>Onsdag mellem 17 og 19</li><li>Træner med hver anden gang. De andre gange spiller I frit, fx americano med skiftende makkere. Sådan kan de fleste voksne bedst lide at spille padel.</li><li>Kræver padelniveau 1,5: du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du ikke der endnu, så skriv dig på <a href="#tilmeld">interesselisten</a></li><li>8 til 10 spillere på 2 baner</li><li>Lørdagshold, hvis der er interesse</li></ul></div>
   </div>
   <div class="pv-pris-g"><div class="pv-noter">
-  <p class="pv-note">Træningsafgiften betales pr. kalenderkvartal i ForeningLet, klubbens medlems- og betalingssystem. Man binder sig for et halvt år ad gangen. Første periode er januar til juni 2027. Vil du stoppe 30. juni, skal du sige op senest 31. marts. Derefter kan du opsige til udgangen af et kvartal med mindst 3 måneders varsel. Første kvartal koster fuld pris, selv om vi starter 13. januar. Når I får tildelt en plads, har I to dage til at betale. Ellers går pladsen videre til en anden på listen.</p>
+  <p class="pv-note">Træningsafgiften betales pr. kalenderkvartal i ForeningLet, klubbens medlems- og betalingssystem. Man binder sig for et halvt år ad gangen. Første periode er februar til juni 2027. Vil du stoppe 30. juni, skal du sige op senest 31. marts. Derefter kan du opsige til udgangen af et kvartal med mindst 3 måneders varsel. Vi starter 10. februar, så i første kvartal betaler I kun for den del af kvartalet, I spiller. Når I får tildelt en plads, har I to dage til at betale. Ellers går pladsen videre til en anden på listen.</p>
   <p class="pv-note" style="margin-top:10px">For at gå på et hold skal du være medlem af RTK. Er du ikke medlem i forvejen, skal du have et udemedlemskab oveni, altså et medlemskab af RTK med udendørs tennis: 144 kr. pr. kvartal (3 til 10 år), 214 kr. (11 til 24 år) eller 383 kr. (25 år og op) og et indmeldelsesgebyr på 250 kr. pr. person. Satserne gælder frem til generalforsamlingen i marts 2027. Udemedlemskabet giver også adgang til at spille tennis udendørs på klubbens to anlæg i Roskilde, og du får medlemskabet af PadelPit og gratis adgang til udebanerne i Darup med.</p>
   </div>
   <details class="pv-regn">
@@ -494,7 +507,8 @@ html:not(.aaben) .efter{display:none!important}
   </div>
 </div></section>
 
-<section class="sek pv-andre" id="andre"><div class="w">
+<!-- Listerne uden depositum vises kun, når tilmeldingen er åben. Ellers er alle på interesselisten (Lars 11. december 2026) -->
+<section class="sek pv-andre efter" id="andre"><div class="w">
   <div class="kick">Lister uden depositum</div>
   <h2>Passer holdene ikke til dig lige nu?</h2>
   <p class="graa" style="max-width:720px">Padel for voksne nybegyndere og Seniorpadel (60+) er ikke startet endnu. Skriv dig på listen, så vi kan se, hvor mange der vil være med. Bliver vi nok, starter vi initiativet, og så hører du fra os først. Det koster ikke noget at stå på listen, og du binder dig ikke. Du bestemmer selv, om du vil blive stående på listen eller af den.</p>
@@ -619,15 +633,15 @@ html:not(.aaben) .efter{display:none!important}
   <h2>Spørgsmål og svar</h2>
   <div class="gitter">
     <div class="kol">
-      <details><summary><b>Skal man kunne spille i forvejen?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ikke som barn eller ung. Junior og Junior+ er også for nybegyndere. Voksenholdet kræver padelniveau 1,5. Det betyder, at du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du voksen og ikke der endnu, så skriv dig på <a href="#andre" data-liste="nybegynder">listen for voksne nybegyndere</a>. Det initiativ er ikke startet endnu. Bliver vi nok, starter vi det. Det koster ikke noget at stå på listen. Vi skriver til dig, når vi starter initiativet, eller hvis der bliver plads på et hold, du kan passe ind i. Du bestemmer selv, om du vil blive stående på listen eller af den.</span></details>
-      <details><summary><b>Hvornår kan vi skrive os op?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Forhåndstilmeldingen åbner onsdag 18. november kl. 10 og lukker 10. december kl. 23.59. Alle får svar senest 15. december. Vil du have en mail, når vi åbner for tilmeldinger, så skriv dig op under <a href="#tilmeld">Forhåndstilmelding 2027</a>. Listerne uden depositum for voksne nybegyndere og Seniorpadel (60+) er åbne allerede nu.</span></details>
+      <details><summary><b>Skal man kunne spille i forvejen?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ikke som barn eller ung. Junior og Junior+ er også for nybegyndere. Voksenholdet kræver padelniveau 1,5. Det betyder, at du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du voksen og ikke der endnu, så skriv dig på <a href="#tilmeld">interesselisten</a>. Vi vil gerne starte et tilbud til voksne nybegyndere, og bliver vi nok, starter vi det. Det koster ikke noget at stå på listen, og du binder dig ikke.</span></details>
+      <details><summary><b>Hvornår kan vi skrive os op?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Tilmeldingen til holdene åbner igen i januar, og holdene starter onsdag 10. februar 2027. Skriv dig på <a href="#tilmeld">interesselisten</a>, så får du besked, når tilmeldingen åbner, og når du kan melde dig til åbent hus i januar. Alle kan skrive sig på, børn, unge, voksne, nybegyndere og seniorer.</span></details>
       <details><summary><b>Kan jeg skrive hele familien op på én gang?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ja. Skriv alle spillere op i samme tilmelding, så får I ét tilmeldingsnummer og betaler depositummet for alle på én gang i ForeningLet. Der er ingen familierabat, så hver spiller betaler sin egen pris.</span></details>
       <details><summary><b>Skal jeg være medlem af RTK?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ikke for at skrive dig op. Men for at gå på et hold skal du være medlem. Får du plads, melder du dig ind i ForeningLet, og så følger medlemskabet af PadelPit, gratis adgang til udebanerne i Darup og udendørs tennis med.</span></details>
       <details><summary><b>Hvordan booker vi udebanerne i Darup?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">I ForeningLet, klubbens medlemsapp. Du får adgang, når du er blevet medlem, og som medlem spiller du gratis.</span></details>
       <details><summary><b>Hvorfor et depositum?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Så vi ved, hvem der er klar til at være med, og kan sætte holdene, før træningen starter i januar. Depositummet er 500 kr. pr. spiller og trækkes fra prisen, når I får plads.</span></details>
       <details><summary><b>Hvad hvis vi ikke når at betale depositum?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Betal gerne med det samme. Fristen er 48 timer. Er der ikke betalt inden da, tager vi tilmeldingen af listen og sender en mail om det. Så kan I skrive jer op igen.</span></details>
       <details><summary><b>Hvorfor skal vi bruge samme mail og mobil i ForeningLet?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Tilmeldingen her og betalingen i ForeningLet er to systemer. Vi finder jeres betaling ud fra tilmeldingsnummeret, mailen og mobilnummeret. Bruger I de samme, er I sikre på at blive fundet.</span></details>
-      <details><summary><b>Hvordan bliver holdene sat?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Primært efter alder, niveau og de dage I kan. Alle får svar senest 15. december.</span></details>
+      <details><summary><b>Hvordan bliver holdene sat?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Primært efter alder, niveau og de dage I kan. Alle får svar, inden holdene starter 10. februar.</span></details>
       <details><summary><b>Kan vi vælge dag?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">I fortæller, hvilke dage I kan. Hvilke hold der træner om lørdagen, afhænger af tilmeldingerne. Kan I begge dage, er chancen større. Det præcise tidspunkt får I sammen med pladsen.</span></details>
     </div>
     <div class="kol">
@@ -635,10 +649,10 @@ html:not(.aaben) .efter{display:none!important}
       <details><summary><b>Skal vi hjælpe som frivillige?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Vi håber det. Det er en forventning, ikke et krav, og det behøver ikke være meget. Det kan være spilleren selv, en forælder eller en anden i familien. Læs mere under <a href="#sammen">Vi bygger det sammen</a>.</span></details>
       <details><summary><b>Hvad hvis vi ikke får plads?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Så får I depositummet tilbage senest to uger efter, at I har fået svar. I kan komme på venteliste uden depositum, hvis der bliver en plads senere.</span></details>
       <details><summary><b>Hvad hvis vi får plads, men ikke vil alligevel?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Er pladsen på en dag, I har sagt, at I kan, og siger I nej, beholder klubben depositummet. Det er det, depositummet er til, så vi kan regne med de pladser, vi giver. Får I tilbudt en dag, I ikke har valgt, og kan I ikke, får I depositummet tilbage.</span></details>
-      <details><summary><b>Hvor længe binder vi os?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">For et halvt år ad gangen. Første periode er januar til juni 2027. Vil I stoppe 30. juni, skal I sige op senest 31. marts. Træningen betales pr. kvartal i ForeningLet. Derefter kan I opsige til udgangen af et kvartal med mindst 3 måneders varsel.</span></details>
+      <details><summary><b>Hvor længe binder vi os?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">For et halvt år ad gangen. Første periode er februar til juni 2027. Vil I stoppe 30. juni, skal I sige op senest 31. marts. Træningen betales pr. kvartal i ForeningLet. Derefter kan I opsige til udgangen af et kvartal med mindst 3 måneders varsel.</span></details>
       <details><summary><b>Træner I i ferierne?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ikke i skolernes ferier. Til gengæld kan der være camps i vinter-, påske-, sommer- og efterårsferien med delvis egenbetaling.</span></details>
       <details><summary><b>Skal vi have eget udstyr?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ja. Tag dit eget padelbat med og sko, der passer til banen, inde eller ude. Har du ikke et bat, kan du låne et til træningen, så langt de rækker. Du afleverer det igen, når træningen er slut. Proshoppen i RTK-hallen har et udvalg af padelbat og andet padeludstyr, og hos klubbens partner Racketlife får du rabat på padeludstyr som medlem.</span></details>
-      <details><summary><b>Hvad er Seniorpadel (60+)?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Et initiativ, vi gerne vil starte for dig på 60 år og op, der vil spille på hverdage i dagtimerne frem til kl. 15. Det er ikke startet endnu. Skriv dig på <a href="#andre" data-liste="senior">listen for Seniorpadel (60+)</a>. Bliver vi nok, starter vi det, og du hører fra os først. Det koster ikke noget at stå på listen, og du binder dig ikke. Du bestemmer selv, om du vil blive stående på listen eller af den.</span></details>
+      <details><summary><b>Hvad er Seniorpadel (60+)?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Et initiativ, vi gerne vil starte for dig på 60 år og op, der vil spille på hverdage i dagtimerne frem til kl. 15. Det er ikke startet endnu. Skriv dig på <a href="#tilmeld">interesselisten</a>, og skriv i kommentaren, at du gerne vil spille i dagtimerne. Bliver vi nok, starter vi det, og du hører fra os først. Det koster ikke noget at stå på listen, og du binder dig ikke.</span></details>
       <details><summary><b>Hvad sker der med vores oplysninger?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">De bruges kun til forhåndstilmeldingen, til at sætte holdene og til at finde jeres betaling. Kun Styregruppen, Padel Team og klubbens administratorer ser dem. Får I ikke plads, sletter vi dem senest 12 måneder efter, at holdene er sat. Læs mere i <a href="privatliv.html?side=padel&amp;sprog=da">privatlivsteksten</a>.</span></details>
     </div>
   </div>
@@ -673,7 +687,7 @@ html:not(.aaben) .efter{display:none!important}
   <span>Officielle partnere</span>
   <a class="p-racketlife" href="https://racketlife.dk" target="_blank" rel="noopener" aria-label="Racketlife (åbner i ny fane)"><img src="ikoner/racketlife.png" alt=""></a>
 </div>
-<div class="pv-cta" id="cta"><a class="knap foer" href="#tilmeld">Få besked, når vi åbner for tilmeldinger</a><a class="knap efter" href="#tilmeld">Skriv dig op</a></div>
+<div class="pv-cta" id="cta"><a class="knap foer" href="#tilmeld">Skriv dig op som interesseret</a><a class="knap efter" href="#tilmeld">Skriv dig op</a></div>
 </main>
 
 <div class="pa-boks" id="aceBoks">
@@ -706,7 +720,7 @@ html:not(.aaben) .efter{display:none!important}
 <script src="konfig.js?v=869b7a78d104"></script>
 <script>window.RTK_SPROG_STANDARD = 'da';</script>
 <script src="sprog.js?v=889007325426"></script>
-<script src="padel_en.js?v=a338b62639e7"></script>
+<script src="padel_en.js?v=896a21174577"></script>
 <script>
 // Sproget (sprog.js) og små ord, der sættes sammen med navne (12. november 2026)
 window.sprogNu = function () { return (window.RTK_SPROG && window.RTK_SPROG.sprog) || 'da'; };
@@ -749,7 +763,10 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     tom();
     return ud.replace(/(<br>)+$/, '');
   }
-  var KNAP = { tilmeld: ['#tilmeld', 'Skriv jer op'], andre: ['#andre', 'Se listerne uden depositum'], skriv: ['#skriv', 'Skriv til os'] };
+  // Er tilmeldingen lukket, peger Aces knapper på interesselisten (Lars 11. december 2026)
+  var AABEN_NU = document.documentElement.classList.contains('aaben');
+  var KNAP = AABEN_NU ? { tilmeld: ['#tilmeld', 'Skriv jer op'], andre: ['#andre', 'Se listerne uden depositum'], skriv: ['#skriv', 'Skriv til os'] }
+    : { tilmeld: ['#tilmeld', 'Skriv dig op som interesseret'], andre: ['#tilmeld', 'Skriv dig op som interesseret'], skriv: ['#skriv', 'Skriv til os'] };
   function tilfoej(kl, html) { var d = document.createElement('div'); d.className = 'pa-m ' + kl; d.innerHTML = html; strom.appendChild(d); strom.scrollTop = strom.scrollHeight; return d; }
   async function spoerg(tekst) {
     tekst = String(tekst || '').trim();
@@ -1104,39 +1121,60 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     sform.querySelector('[data-strin="1"]').hidden = true; sform.querySelector('[data-strin="2"]').hidden = false;
   });
 
-  // Besked, når forhåndstilmeldingen åbner (Lars 12. november 2026 kl. 13.11)
+  // Interesselisten (Lars 11. december 2026). Før: besked, når forhåndstilmeldingen åbner (12. november 2026)
   var bform = document.getElementById('bform'), bId = nyId();
+  // Spillerne på interesselisten: Spiller 1, Spiller 2 osv. med alder, køn (valgfrit) og padelniveau, uden navn, højst 8 (Lars 11. december 2026 kl. 12.06 og 12.31)
+  var bSp = document.getElementById('bSpillere'), bN = 0;
+  function bNumre() { Array.prototype.forEach.call(bSp.querySelectorAll('[data-nr]'), function (h, i) { h.textContent = 'Spiller ' + (i + 1); }); }
+  function bTilfoej() {
+    bN++;
+    var d = document.createElement('div'); d.className = 'pv-bsp';
+    d.innerHTML = '<h4 data-nr></h4><div class="pv-to2"><div><label class="lb" for="bAlder' + bN + '">Alder</label><input type="number" inputmode="numeric" min="3" max="99" id="bAlder' + bN + '" data-f="alder" placeholder="År"></div>' +
+      '<div><label class="lb" for="bKoen' + bN + '">Køn (valgfrit)</label><select id="bKoen' + bN + '" data-f="koen"><option value="">Vælg</option><option value="k">Pige eller kvinde</option><option value="m">Dreng eller mand</option><option value="x">Ønsker ikke at oplyse</option></select></div></div>' +
+      '<label class="lb" for="bErf' + bN + '">Padelniveau</label><select id="bErf' + bN + '" data-f="erf"><option value="">Vælg</option><option value="0">Nybegynder</option><option value="1">Spiller lidt</option><option value="2">Spiller jævnligt</option><option value="3">Spiller ofte</option></select>' +
+      (bSp.children.length ? '<button type="button" class="pv-fjern">Fjern</button>' : '');
+    bSp.appendChild(d); bNumre();
+    var fj = d.querySelector('.pv-fjern'); if (fj) fj.addEventListener('click', function () { d.remove(); bNumre(); document.getElementById('bTilfoej').hidden = false; });
+    document.getElementById('bTilfoej').hidden = bSp.children.length >= 8;
+  }
+  bTilfoej();
+  document.getElementById('bTilfoej').addEventListener('click', function () { bTilfoej(); var x = bSp.lastElementChild.querySelector('input'); if (x) x.focus(); });
   bform.addEventListener('submit', async function (e) {
     e.preventDefault();
     var knap = bform.querySelector('button[type=submit]'); if (knap.disabled) return;
     var f = document.getElementById('bfejl'), g = function (id) { return document.getElementById(id).value.trim(); };
     if (g('bNavn').length < 2) { f.textContent = 'Skriv dit navn.'; return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('bMail'))) { f.textContent = 'Skriv en mail, vi kan sende beskeden til.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('bMail'))) { f.textContent = 'Skriv en mail, vi kan sende nyhederne til.'; return; }
+    var bsp = Array.prototype.map.call(document.querySelectorAll('#bSpillere .pv-bsp'), function (r) { return { alder: r.querySelector('[data-f=alder]').value.trim(), koen: r.querySelector('[data-f=koen]').value, erfaring: r.querySelector('[data-f=erf]').value }; });
+    if (bsp.some(function (x) { return !/^\d{1,2}$/.test(x.alder) || +x.alder < 3; })) { f.textContent = 'Skriv alderen på hver spiller i hele år.'; return; }
+    if (bsp.some(function (x) { return x.erfaring === ''; })) { f.textContent = 'Vælg padelniveau for hver spiller.'; return; }
+    if (!document.getElementById('bNyheder').checked) { f.textContent = 'Sæt flueben ved, at vi må sende dig nyheder om padel.'; return; }
     if (!document.getElementById('bPrivat').checked) { f.textContent = 'Sæt flueben ved, at du har læst, hvordan RTK bruger oplysningerne.'; return; }
     f.textContent = '';
-    window.__besked = { navn: g('bNavn'), mail: g('bMail'), privat: true, kilde: kilde, web: document.getElementById('bWeb').value };
+    window.__besked = { navn: g('bNavn'), mail: g('bMail'), spillere: bsp.map(function (x) { return { alder: +x.alder, koen: x.koen, erfaring: +x.erfaring }; }), kommentar: g('bKommentar'), nyheder: true, privat: true, kilde: kilde, web: document.getElementById('bWeb').value };
     knap.disabled = true; knap.textContent = 'Sender …';
     window.__besked.sprog = sprogNu();
     try { await motor('beskedNy', window.__besked, bId); }
-    catch (err) { f.textContent = err.message; knap.disabled = false; knap.textContent = 'Giv mig besked'; return; }
-    bId = nyId(); knap.disabled = false; knap.textContent = 'Giv mig besked';
+    catch (err) { f.textContent = err.message; knap.disabled = false; knap.textContent = 'Skriv mig op'; return; }
+    bId = nyId(); knap.disabled = false; knap.textContent = 'Skriv mig op';
     var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     document.getElementById('bTakH').textContent = 'Tak, ' + g('bNavn').split(' ')[0];
-    document.getElementById('bTak').innerHTML = 'Vi sender en mail til <b>' + esc(g('bMail').toLowerCase()) + '</b> onsdag 18. november kl. 10, når forhåndstilmeldingen åbner. Du får også en kort bekræftelse nu.';
+    document.getElementById('bTak').innerHTML = 'Du står nu på interesselisten. Vi har sendt en bekræftelse til <b>' + esc(g('bMail').toLowerCase()) + '</b>. Vi skriver til dig, når der er nyt, blandt andet når du kan melde dig til åbent hus i januar.';
     bform.querySelector('[data-btrin="1"]').hidden = true; bform.querySelector('[data-btrin="2"]').hidden = false;
   });
 
-  // Nedtælling til forhåndstilmeldingen lukker 10. december 2026 kl. 23.59 (Lars 12. november 2026 kl. 13.27) (samme som padel.vl.lukker i motoren)
+  // Nedtælling til forhåndstilmeldingen lukker 10. december 2026 kl. 23.59 (Lars 12. november 2026 kl. 13.27) (samme som padel.vl.lukker i motoren).
+  // Når den er lukket, tæller uret ned til første træning onsdag 10. februar 2027 kl. 15 (Lars 11. december 2026)
   (function () {
     var ur = document.getElementById('ur'); if (!ur) return;
-    var SLUT = new Date('2026-12-10T23:59:00+01:00').getTime(), AABNER = Date.parse('2026-11-18T10:00:00+01:00'), felter = {};
-    var foer = !document.documentElement.classList.contains('aaben'), MAAL = foer ? AABNER : SLUT;
-    if (!foer) ur.setAttribute('aria-label', 'Tid til forhåndstilmeldingen lukker');
+    var SLUT = new Date('2026-12-10T23:59:00+01:00').getTime(), START = Date.parse('2027-02-10T15:00:00+01:00'), felter = {};
+    var foer = !document.documentElement.classList.contains('aaben'), MAAL = foer ? START : SLUT;
+    ur.setAttribute('aria-label', foer ? 'Tid til første træning' : 'Tid til forhåndstilmeldingen lukker');
     ur.querySelectorAll('[data-n]').forEach(function (b) { felter[b.dataset.n] = b; });
     function tik() {
       var t = Math.floor((MAAL - Date.now()) / 1000);
       // Når forhåndstilmeldingen åbner, mens siden er åben, vises formularen (Lars 12. november 2026 kl. 13.11)
-      if (foer && t <= 0) { if (/[?&]aaben=0/.test(location.search)) return; location.reload(); return; }
+      if (foer && t <= 0) { ur.className = 'ur slut'; ur.textContent = 'Vi er i gang'; return; }
       if (t <= 0) { ur.className = 'ur slut'; ur.textContent = 'Forhåndstilmeldingen er lukket'; return; }
       var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
       var to = function (x) { return (x < 10 ? '0' : '') + x; };

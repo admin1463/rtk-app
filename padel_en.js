@@ -16,7 +16,43 @@
     'Tid til forhåndstilmeldingen lukker': 'Time until pre-registration closes',
     'dage': 'days', 'timer': 'hours', 'min': 'min', 'sek': 'sec',
     'Forhåndstilmeldingen er lukket': 'Pre-registration is closed',
-    'Nyt i Roskilde Tennis Klub · start 13. januar 2027': 'New at Roskilde Tennis Club · Starting 13 January 2027',
+    'Nyt i Roskilde Tennis Klub · start 10. februar 2027': 'New at Roskilde Tennis Club · Starting 10 February 2027',
+    // Interesselisten, start 10. februar (Lars 11. december 2026)
+    'Første træning': 'First session',
+    'Tid til første træning': 'Time until the first session',
+    'Vi er i gang': 'We have started',
+    'Skriv dig op som interesseret': 'Sign up as interested',
+    'Gratis og uforpligtende · Åbent hus i januar · Holdene starter 10. februar': 'Free and no commitment · Open house in January · Teams start 10 February',
+    'Interesseliste 2027': 'Interest list 2027',
+    'Vi starter holdene onsdag 10. februar 2027. I januar holder vi åbent hus hos PadelPit, hvor hele familien kan prøve padel helt uforpligtende. Skriv dig op her, så får du nyheder fra os om åbent hus, holdene og tilmeldingen.':
+      'The teams start on Wednesday 10 February 2027. In January we hold open house at PadelPit, where the whole family can try padel with no commitment. Sign up here and we will send you news about the open house, the teams and sign-up.',
+    'Få nyheder om padel i RTK': 'Get news about padel at RTK',
+    'Skriv dig på interesselisten for klubpadel i RTK': 'Join the interest list for club padel at RTK',
+    'Det er gratis, og I binder jer ikke.': 'It is free, and you are not committing to anything.',
+    'Skriv alder, køn og padelniveau for hver, der vil spille. Det bruger vi til at se, hvilke hold der er brug for.': 'Enter the age, gender and padel level of everyone who wants to play. We use it to see which teams are needed.',
+    'Padelniveau': 'Padel level', 'Nybegynder': 'Beginner', 'Spiller lidt': 'Plays a little', 'Spiller ofte': 'Plays often',
+    'Vælg padelniveau for hver spiller.': 'Choose the padel level for each player.',
+    'Dit navn': 'Your name',
+    'Hvem er interesseret i at spille?': 'Who is interested in playing?',
+    'Skriv alderen på hver, der vil spille, fx et barn på 9 og dig selv på 42.': 'Enter the age of everyone who wants to play, e.g. a child of 9 and yourself at 42.',
+    'Alder': 'Age', 'År': 'Years',
+    'Har prøvet padel?': 'Tried padel?',
+    'Kommentar (valgfrit)': 'Comment (optional)',
+    'Fx hvilke dage der passer jer, eller at du er 60+ og helst vil spille i dagtimerne': 'E.g. which days suit you, or that you are 60+ and prefer to play during the day',
+    'Skriv en mail, vi kan sende nyhederne til.': 'Enter an email we can send the news to.',
+    'Skriv alderen på hver spiller i hele år.': 'Enter the age of each player in whole years.',
+    'Vælg, hvor meget hver spiller har prøvet padel.': 'Choose how much each player has tried padel.',
+    'Er du voksen og ikke der endnu, så skriv dig på': 'If you are an adult and not there yet, put your name on the',
+    '. Vi vil gerne starte et tilbud til voksne nybegyndere, og bliver vi nok, starter vi det. Det koster ikke noget at stå på listen, og du binder dig ikke.': '. We would like to start an offer for adult beginners, and if there are enough of us, we will. It costs nothing to be on the list, and you are not committing to anything.',
+    ', og skriv i kommentaren, at du gerne vil spille i dagtimerne. Bliver vi nok, starter vi det, og du hører fra os først. Det koster ikke noget at stå på listen, og du binder dig ikke.': ' and write in the comment that you would like to play during the day. If there are enough of us, we will start it, and you will hear from us first. It costs nothing to be on the list, and you are not committing to anything.',
+    'Ja tak, I må sende mig nyheder og opdateringer fra RTK om padel': 'Yes please, you may send me news and updates from RTK about padel',
+    'Skriv mig op': 'Sign me up',
+    'Sæt flueben ved, at vi må sende dig nyheder om padel.': 'Tick the box to let us send you news about padel.',
+    'Du står nu på interesselisten. Vi har sendt en bekræftelse til': 'You are now on the interest list. We have sent a confirmation to',
+    '. Vi skriver til dig, når der er nyt, blandt andet når du kan melde dig til åbent hus i januar.': '. We will write to you when there is news, for example when you can sign up for the open house in January.',
+    'Tilmeldingen til holdene åbner igen i januar, og holdene starter onsdag 10. februar 2027. Skriv dig på': 'Sign-up for the teams opens again in January, and the teams start on Wednesday 10 February 2027. Put your name on the',
+    'interesselisten': 'interest list',
+    ', så får du besked, når tilmeldingen åbner, og når du kan melde dig til åbent hus i januar. Alle kan skrive sig på, børn, unge, voksne, nybegyndere og seniorer.': ' and we will let you know when sign-up opens and when you can sign up for the open house in January. Everyone can sign up: children, young people, adults, beginners and seniors.',
     'Padel hele året.': 'Padel all year.',
     'Sammen.': 'Together.',
     'Træning hver uge med trænere, gode makkere og masser af grin. Indendørs hos PadelPit i Roskilde og om sommeren også ude på klubbens baner i Darup ved Dyrskuepladsen. For børn, unge og voksne.':
@@ -81,8 +117,8 @@
     // Hold og priser
     'Hold og priser': 'Teams and prices',
     'Find dit hold': 'Find your team',
-    'Første træning er onsdag 13. januar og lørdag 16. januar 2027. Holdene lægges primært efter alder, niveau og de dage, I kan. Det præcise tidspunkt får I sammen med pladsen. Alderen pr. 1. januar 2027 gælder både for hold og udemedlemskab, og 10 til 12-årige vælger selv mellem Junior og Junior+. Passer begge, så sig ja til begge, så finder vi det rigtige efter niveau. Børn og unge, der aldrig har prøvet padel, er meget velkomne. Voksenholdet kræver padelniveau 1,5.':
-      'The first sessions are Wednesday 13 January and Saturday 16 January 2027. Teams are set mainly by age, level and the days you can play. You get the exact time together with your place. Your age on 1 January 2027 determines both your team and your outdoor membership rate, and 10 to 12-year-olds choose between Junior and Junior+. If both suit you, choose both and we will find the right one based on level. Children and young people who have never tried padel are very welcome. The adult team requires padel level 1.5.',
+    'Første træning er onsdag 10. februar og lørdag 13. februar 2027. Holdene lægges primært efter alder, niveau og de dage, I kan. Det præcise tidspunkt får I sammen med pladsen. Alderen pr. 1. januar 2027 gælder både for hold og udemedlemskab, og 10 til 12-årige vælger selv mellem Junior og Junior+. Passer begge, så sig ja til begge, så finder vi det rigtige efter niveau. Børn og unge, der aldrig har prøvet padel, er meget velkomne. Voksenholdet kræver padelniveau 1,5.':
+      'The first sessions are Wednesday 10 February and Saturday 13 February 2027. Teams are set mainly by age, level and the days you can play. You get the exact time together with your place. Your age on 1 January 2027 determines both your team and your outdoor membership rate, and 10 to 12-year-olds choose between Junior and Junior+. If both suit you, choose both and we will find the right one based on level. Children and young people who have never tried padel are very welcome. The adult team requires padel level 1.5.',
     '8 til 12 år': 'Ages 8 to 12', 'Junior': 'Junior', '1 time om ugen': '1 hour a week', 'pr. kvartal': 'per quarter',
     'Onsdag mellem 15 og 17.30 eller lørdag mellem 9 og 13': 'Wednesdays 3 to 5.30 pm or Saturdays 9 am to 1 pm',
     'Træner med hver gang: en lønnet træner og en frivillig hjælper': 'Coach at every session: a paid coach and a volunteer helper',
@@ -97,12 +133,12 @@
     'Onsdag mellem 17 og 19': 'Wednesdays 5 to 7 pm',
     'Træner med hver anden gang. De andre gange spiller I frit, fx americano med skiftende makkere. Sådan kan de fleste voksne bedst lide at spille padel.':
       'Coach at every other session. At the other sessions you play freely, e.g. americano with rotating partners. That is how most adults like to play padel.',
-    'Kræver padelniveau 1,5: du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du ikke der endnu, så se':
-      'Requires padel level 1.5: you know the rules and the basic shots, can serve and can keep a rally going over the net at least five times with a partner at normal pace. If you are not there yet, see',
+    'Kræver padelniveau 1,5: du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du ikke der endnu, så skriv dig på':
+      'Requires padel level 1.5: you know the rules and the basic shots, can serve and can keep a rally going over the net at least five times with a partner at normal pace. If you are not there yet, put your name on the',
     'listen for nybegyndere': 'the list for beginners',
     'Lørdagshold, hvis der er interesse': 'Saturday team if there is enough interest',
-    'Træningsafgiften betales pr. kalenderkvartal i ForeningLet, klubbens medlems- og betalingssystem. Man binder sig for et halvt år ad gangen. Første periode er januar til juni 2027. Vil du stoppe 30. juni, skal du sige op senest 31. marts. Derefter kan du opsige til udgangen af et kvartal med mindst 3 måneders varsel. Første kvartal koster fuld pris, selv om vi starter 13. januar. Når I får tildelt en plads, har I to dage til at betale. Ellers går pladsen videre til en anden på listen.':
-      'The training fee is paid per calendar quarter in ForeningLet, the club\'s membership and payment system. You commit for six months at a time. The first period is January to June 2027. If you want to stop on 30 June, you must cancel by 31 March at the latest. After that you can cancel at the end of a quarter with at least 3 months\' notice. The first quarter costs the full price even though we start on 13 January. When you are offered a place, you have two days to pay. Otherwise the place goes to someone else on the list.',
+    'Træningsafgiften betales pr. kalenderkvartal i ForeningLet, klubbens medlems- og betalingssystem. Man binder sig for et halvt år ad gangen. Første periode er februar til juni 2027. Vil du stoppe 30. juni, skal du sige op senest 31. marts. Derefter kan du opsige til udgangen af et kvartal med mindst 3 måneders varsel. Vi starter 10. februar, så i første kvartal betaler I kun for den del af kvartalet, I spiller. Når I får tildelt en plads, har I to dage til at betale. Ellers går pladsen videre til en anden på listen.':
+      'The training fee is paid per calendar quarter in ForeningLet, the club\'s membership and payment system. You commit for six months at a time. The first period is February to June 2027. If you want to stop on 30 June, you must cancel by 31 March at the latest. After that you can cancel at the end of a quarter with at least 3 months\' notice. We start on 10 February, so in the first quarter you only pay for the part of the quarter you play. When you are offered a place, you have two days to pay. Otherwise the place goes to someone else on the list.',
     'For at gå på et hold skal du være medlem af RTK. Er du ikke medlem i forvejen, skal du have et udemedlemskab oveni, altså et medlemskab af RTK med udendørs tennis: 144 kr. pr. kvartal (3 til 10 år), 214 kr. (11 til 24 år) eller 383 kr. (25 år og op) og et indmeldelsesgebyr på 250 kr. pr. person. Satserne gælder frem til generalforsamlingen i marts 2027. Udemedlemskabet giver også adgang til at spille tennis udendørs på klubbens to anlæg i Roskilde, og du får medlemskabet af PadelPit og gratis adgang til udebanerne i Darup med.':
       'To join a team you must be a member of RTK. If you are not already a member, you also need an outdoor membership, i.e. an RTK membership with outdoor tennis: DKK 144 per quarter (ages 3 to 10), DKK 214 (ages 11 to 24) or DKK 383 (25 and over), plus a joining fee of DKK 250 per person. The rates apply until the annual general meeting in March 2027. The outdoor membership also lets you play outdoor tennis at the club\'s two sites in Roskilde, and it includes PadelPit membership and free access to the outdoor courts in Darup.',
     'Se, hvad det koster i alt': 'See what it costs in total',
@@ -185,7 +221,7 @@
     '2. Kontakt': '2. Contact',
     'Gemt.': 'Saved.', 'Det blev ikke gemt. Prøv igen.': 'It was not saved. Please try again.',
     'Når du har skrevet jer op, får du et tilmeldingsnummer og linket til depositum i ForeningLet.': 'When you have signed up, you get a registration number and the link to the deposit in ForeningLet.',
-    'Primært efter alder, niveau og de dage I kan. Alle får svar senest 15. december.': 'Mainly by age, level and the days you can play. Everyone gets an answer by 15 December.',
+    'Primært efter alder, niveau og de dage I kan. Alle får svar, inden holdene starter 10. februar.': 'Mainly by age, level and the days you can play. Everyone gets an answer before the teams start on 10 February.',
     // Formularen
     '1. Spillerne': '1. The players',
     'Hvem skriver du op?': 'Who are you signing up?',
@@ -353,8 +389,8 @@
     'Er pladsen på en dag, I har sagt, at I kan, og siger I nej, beholder klubben depositummet. Det er det, depositummet er til, så vi kan regne med de pladser, vi giver. Får I tilbudt en dag, I ikke har valgt, og kan I ikke, får I depositummet tilbage.':
       'If the place is on a day you said you could play and you say no, the club keeps the deposit. That is what the deposit is for, so we can count on the places we give. If you are offered a day you did not choose and you can\'t make it, your deposit is refunded.',
     'Hvor længe binder vi os?': 'How long do we commit for?',
-    'For et halvt år ad gangen. Første periode er januar til juni 2027. Vil I stoppe 30. juni, skal I sige op senest 31. marts. Træningen betales pr. kvartal i ForeningLet. Derefter kan I opsige til udgangen af et kvartal med mindst 3 måneders varsel.':
-      'For six months at a time. The first period is January to June 2027. If you want to stop on 30 June, you must cancel by 31 March at the latest. Training is paid per quarter in ForeningLet. After that you can cancel at the end of a quarter with at least 3 months\' notice.',
+    'For et halvt år ad gangen. Første periode er februar til juni 2027. Vil I stoppe 30. juni, skal I sige op senest 31. marts. Træningen betales pr. kvartal i ForeningLet. Derefter kan I opsige til udgangen af et kvartal med mindst 3 måneders varsel.':
+      'For six months at a time. The first period is February to June 2027. If you want to stop on 30 June, you must cancel by 31 March at the latest. Training is paid per quarter in ForeningLet. After that you can cancel at the end of a quarter with at least 3 months\' notice.',
     'Træner I i ferierne?': 'Do you train in the holidays?',
     'Ikke i skolernes ferier. Til gengæld kan der være camps i vinter-, påske-, sommer- og efterårsferien med delvis egenbetaling.': 'Not in the school holidays. Instead there may be camps in the winter, Easter, summer and autumn holidays, partly paid by the participants.',
     'Skal vi have eget udstyr?': 'Do we need our own equipment?',
