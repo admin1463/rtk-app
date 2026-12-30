@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="e72fe06ee575">
+<meta name="rtk-version" content="f6a9d4fdf772">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -20,8 +20,14 @@
 /* Forhåndstilmeldingen åbner onsdag 18. november 2026 kl. 10 (Lars 12. november 2026 kl. 13.11, rykket af Lars 17. november 2026 kl. 06.22, fordi betalingsmodulet i ForeningLet er forsinket). Forhåndstilmeldingen lukkede 10. december 2026 kl. 23.59. Derefter vises interesselisten (Lars 11. december 2026). På test kan ?aaben=1 eller ?aaben=0 vise den anden tilstand */
 (function () { var a = Date.now() >= Date.parse('2026-11-18T10:00:00+01:00') && Date.now() <= Date.parse('2026-12-10T23:59:00+01:00'); var q = /^(localhost|127\.0\.0\.1|test\.mitrtk\.dk)$/.test(location.hostname) && /[?&]aaben=([01])/.exec(location.search); if (q) a = q[1] === '1'; if (a) document.documentElement.classList.add('aaben'); if (/^(www\.)?(mitrtk|rtkpadel)\.dk$/.test(location.hostname)) document.documentElement.classList.add('prod'); })();
 </script>
+<script>
+/* Åbent hus lørdag 9., 16. og 23. januar 2027 kl. 9 til 13 hos PadelPit (styregruppen 8. december, Lars 30. december 2026). Efter sidste dag kl. 13 skjules alt med klassen ah, og det med ah-efter vises. På test kan ?ahslut=1 eller ?ahslut=0 vise den anden tilstand */
+(function () { var s = Date.now() > Date.parse('2027-01-23T13:00:00+01:00'); var q = /^(localhost|127\.0\.0\.1|test\.mitrtk\.dk)$/.test(location.hostname) && /[?&]ahslut=([01])/.exec(location.search); if (q) s = q[1] === '1'; if (s) document.documentElement.classList.add('ahslut'); })();
+</script>
 <style>
 html.aaben .foer{display:none!important}
+html.ahslut .ah{display:none!important}
+html:not(.ahslut) .ah-efter{display:none!important}
 html.prod .kun-test{display:none!important}
 html:not(.aaben) .efter{display:none!important}
 /* Padelsiden: offentlig, uden login. Komposition godkendt af Lars 9. november 2026 (mockup padel_venteliste). */
@@ -259,6 +265,42 @@ html:not(.aaben) .efter{display:none!important}
 .pv-faq .plus,.pv-regn>summary .plus{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:#0B3D3A;display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .2s}
 .pv-faq details[open]>summary .plus{transform:rotate(45deg)}
 .pv-partnere{padding-top:28px}
+/* Åbent hus i januar 2027 (Lars 30. december 2026, mockup RTK_padel_aabent_hus_mockup) */
+.pv-ah{background:var(--soft);padding-top:72px}
+.pv-ah .pv-to{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.pv-ah-kendt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.4;margin-top:18px}
+.pv-ah-kendt svg,.pv-ah-staar svg{flex:none;margin-top:1px}
+.pv-ah-dage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.pv-ah-dage>div{border-top:4px solid var(--teal);padding-top:12px}
+.pv-ah-dage i{font-style:normal;display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--court)}
+.pv-ah-dage b{font-size:20px}
+.pv-ah-komgaa{font-size:15px;margin-top:18px}
+.pv-ah-dag{border-top:1px solid var(--line);padding:14px 0}
+.pv-ah-dag .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.pv-ah-dag .hd span{font-size:14px;color:var(--muted)}
+.pv-ah-tid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-ah-tid button,.pv-ah-hvem button{min-height:48px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;color:#000;font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:6px 8px;line-height:1.25}
+.pv-ah-tid button{min-height:58px}
+.pv-ah-tid button b{display:block;font-size:16px;font-weight:700}
+.pv-ah-tid button span{display:block;font-size:13px;font-weight:500}
+.pv-ah-tid button:hover,.pv-ah-hvem button:hover,.pv-ah-antal button:hover{background:#EEF4F2;color:#000}
+.pv-ah-tid button[aria-pressed=true],.pv-ah-hvem button[aria-pressed=true],.pv-ah-tid button[aria-pressed=true]:hover,.pv-ah-hvem button[aria-pressed=true]:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pv-ah-felter{border-top:1px solid var(--line)}
+.pv-ah-antal{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.pv-form .pv-ah-antal .lb{margin:0}
+.pv-ah-antal>div:last-child{display:flex;align-items:center;gap:6px}
+.pv-ah-antal button{width:48px;height:48px;min-height:0;padding:0;border-radius:50%;border:1.5px solid var(--line2);background:#fff;font:inherit;font-size:24px;line-height:1;color:var(--teal);cursor:pointer}
+.pv-ah-antal output{min-width:40px;text-align:center;font-size:24px;font-weight:800}
+.pv-ah-hvem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pv-ah-note{text-align:center;font-size:14px;color:var(--muted);margin:10px 0 0}
+.pv-ah-mere{background:var(--teal);color:#fff;border-radius:16px;padding:20px;margin-top:14px}
+.pv .pv-ah-mere .kick{color:var(--ice)}
+.pv-ah-mere h4{font-size:22px;font-weight:800;margin:6px 0 8px;line-height:1.2;color:#fff}
+.pv-ah-mere p{margin:0 0 16px;font-size:15px;color:#DCE8E6}
+.pv-form .pv-ah-mere .knap{display:block;width:auto;margin-top:0}
+.pv-ah-mere small{display:block;text-align:center;font-size:14px;color:var(--sub);margin-top:12px}
+.pv-ah-staar{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);margin-top:16px;padding-top:16px;font-size:15px;line-height:1.4}
+.pv-hero .pv-ah-link{display:inline-block;color:#fff;font-weight:700;margin-left:22px;text-underline-offset:4px}
 .pv-cta{display:none}
 @media (max-width:760px){
  .pv .w{padding:0 20px}
@@ -281,6 +323,22 @@ html:not(.aaben) .efter{display:none!important}
 .pv-kort .pris{font-size:38px}
  .pv-form{padding:20px}
  .pv-tilm{padding-top:44px}
+ .pv-ah{padding-top:44px}
+ .pv-ah .pv-to{display:flex;flex-direction:column;gap:0}
+ .pv-ah .pv-form{margin-top:18px;order:2}
+ .pv-ah-v{display:contents}
+ .pv-ah-v>*{order:1}
+ .pv-ah-v>p{margin-top:0;margin-bottom:0}
+ .pv-ah-v>.pv-ah-resten{order:3;margin:22px 0 0}
+ .pv-ah-v>.pv-ah-kendt{order:4;margin-top:14px}
+ .pv-ah-dage,.pv-ah-komgaa{display:none}
+ /* På telefonen står knappen til åbent hus og linket til interesselisten lige under den lille overskrift og før "Padel hele året", så de er med på første skærmbillede (Lars 30. december 2026 kl. 8.11) */
+ .pv-hero .w{display:flex;flex-direction:column;align-items:flex-start}
+ .pv-hero .w>*{order:4}
+ .pv-hero .w>.kick{order:1}
+ .pv-hero .w>.knap.ah{order:2;align-self:stretch;display:block;text-align:center;margin-top:14px}
+ .pv-hero .w>.pv-ah-link{order:3;align-self:center;display:block;margin:12px 0 2px;text-align:center}
+ .pv-hero .w>.smaa{order:5}
  .pv-tilm .pv-to{display:flex;flex-direction:column;gap:0}
  .pv-tilm .pv-form{margin-top:8px}
  .pv-tilm .pv-form{order:2}
@@ -351,14 +409,14 @@ html:not(.aaben) .efter{display:none!important}
 
 <section class="pv-hero">
   <div class="bill" role="img" aria-label="To padelspillere giver hånd og griner på en blå bane"></div>
-  <div class="pv-frist"><span class="foer">Første træning</span><span class="efter">Tilmelding lukker</span><b class="foer">10.02</b><b class="efter">10.12</b><span class="foer">2027</span><span class="efter">2026</span>
+  <div class="pv-frist"><span class="foer ah">Åbent hus</span><span class="foer ah-efter">Første træning</span><span class="efter">Tilmelding lukker</span><b class="foer ah" id="ahDato">09.01</b><b class="foer ah-efter">10.02</b><b class="efter">10.12</b><span class="foer ah">kl. 9 til 13</span><span class="foer ah-efter">2027</span><span class="efter">2026</span>
     <div class="ur" id="ur" role="timer" aria-label="Tid til forhåndstilmeldingen åbner"><div><b data-n="d">&nbsp;</b><span>dage</span></div><div><b data-n="t">&nbsp;</b><span>timer</span></div><div><b data-n="m">&nbsp;</b><span>min</span></div><div><b data-n="s">&nbsp;</b><span>sek</span></div></div></div>
   <div class="w">
     <div class="kick">Nyt i Roskilde Tennis Klub · start 10. februar 2027</div>
     <h1>Padel hele året. <em>Sammen.</em></h1>
     <p>Træning hver uge med trænere, gode makkere og masser af grin. Indendørs hos PadelPit i Roskilde og om sommeren også ude på klubbens baner i Darup ved Dyrskuepladsen. For børn, unge og voksne.</p>
-    <a class="knap foer" href="#tilmeld">Skriv dig op som interesseret</a><a class="knap efter" href="#tilmeld">Skriv dig op</a>
-    <div class="smaa"><span class="foer">Gratis og uforpligtende · Åbent hus i januar · Holdene starter 10. februar</span><span class="efter">Begrænset antal pladser · Det tager 3 minutter · 500 kr. i depositum pr. spiller, som trækkes fra prisen, eller som I får tilbage, hvis I ikke får plads</span></div>
+    <a class="knap foer ah" href="#aabenthus">Kom til åbent hus i januar</a><a class="pv-ah-link foer ah" href="#tilmeld">Eller skriv dig på interesselisten</a><a class="knap foer ah-efter" href="#tilmeld">Skriv dig op som interesseret</a><a class="knap efter" href="#tilmeld">Skriv dig op</a>
+    <div class="smaa"><span class="foer ah">Gratis og uforpligtende · Åbent hus 9., 16. og 23. januar · Holdene starter 10. februar</span><span class="foer ah-efter">Gratis og uforpligtende · Holdene starter 10. februar</span><span class="efter">Begrænset antal pladser · Det tager 3 minutter · 500 kr. i depositum pr. spiller, som trækkes fra prisen, eller som I får tilbage, hvis I ikke får plads</span></div>
   </div>
 </section>
 
@@ -369,14 +427,54 @@ html:not(.aaben) .efter{display:none!important}
   <div><b>Fra 595 kr.</b><span>pr. kvartal for juniorer</span></div>
 </div></section>
 
+<!-- Åbent hus lørdag 9., 16. og 23. januar 2027 kl. 9 til 13 (Lars 30. december 2026). Tilmeldingen er kun en indikation: dage og tidsrum, mail, antal og hvem. Ikke bindende, ingen afbud, intet loft. Forsvinder efter 23. januar kl. 13 (klassen ah). Motoren: aabentHusNy, fanen Åbent hus -->
+<section class="sek pv-ah foer ah" id="aabenthus"><div class="w pv-to">
+  <div class="pv-ah-v">
+    <div class="kick">Åbent hus i januar</div>
+    <h2>Kom og prøv padel</h2>
+    <!-- Kort tekst før formularen. Resten og boksen om interesselisten står under formularen på telefonen (Lars 30. december 2026 kl. 8.20) -->
+    <p class="graa">Tre lørdage hos PadelPit på Københavnsvej 136B, midt i Roskilde. Det er gratis, og alle kan være med.</p>
+    <p class="graa pv-ah-resten">Trænerne sætter kampe, øvelser og sjove spil i gang, og vi tilrettelægger det hele efter dem, der dukker op, uanset alder og niveau. Vi fortæller også gerne om holdene, der starter 10. februar. I kan låne padelbat og bolde.</p>
+    <!-- Boksen til dem, der allerede står på listen, er taget ud, fordi den forvirrede (Lars 30. december 2026 kl. 8.35) -->
+    <div class="pv-ah-dage" id="ahDage3"><div data-dag="0109"><i>Lørdag</i><b>9. januar</b></div><div data-dag="0116"><i>Lørdag</i><b>16. januar</b></div><div data-dag="0123"><i>Lørdag</i><b>23. januar</b></div></div>
+    <p class="graa pv-ah-komgaa">Alle dage kl. 9 til 13. Kom, når det passer jer, og bliv så længe I har lyst.</p>
+  </div>
+  <form class="pv-form" id="ahform" novalidate>
+    <div data-atrin="1">
+      <h3>Hvornår regner I med at kigge forbi?</h3>
+      <p class="graa" style="font-size:15px;margin:0 0 6px">Vi spørger kun for at vide, cirka hvor mange der kommer hvornår. I kan komme og gå, som det passer jer, og I er velkomne til at vælge begge tidsrum.</p>
+      <div id="ahDage"></div>
+      <div class="pv-ah-felter">
+        <label class="lb" for="ahMail">Mail</label><input type="email" id="ahMail" autocomplete="email" placeholder="navn@eksempel.dk">
+        <div class="pv-ah-antal"><div class="lb" id="ahAntalLb">Hvor mange kommer I?</div><div role="group" aria-labelledby="ahAntalLb"><button type="button" id="ahMinus" aria-label="En færre">−</button><output id="ahAntal" aria-live="polite">2</output><button type="button" id="ahPlus" aria-label="En mere">+</button></div></div>
+        <div class="lb" id="ahHvemLb" style="margin-top:18px">Hvem kommer?</div>
+        <div class="pv-ah-hvem" role="group" aria-labelledby="ahHvemLb"><button type="button" data-hvem="boern" aria-pressed="false">Børn</button><button type="button" data-hvem="voksne" aria-pressed="false">Voksne</button><button type="button" data-hvem="begge" aria-pressed="false">Begge</button></div>
+        <div class="pv-honning" aria-hidden="true"><label>Lad dette felt være tomt <input type="text" id="ahWeb" tabindex="-1" autocomplete="off"></label></div>
+        <label class="pv-cb" style="margin-top:20px"><input type="checkbox" id="ahNyheder"><span>Ja tak, I må sende mig nyheder og opdateringer fra RTK om padel</span></label>
+        <label class="pv-cb"><input type="checkbox" id="ahPrivat"><span>Jeg har læst, <a href="privatliv.html?side=padel&amp;sprog=da" target="_blank" rel="noopener">hvordan RTK bruger oplysningerne</a></span></label>
+        <div class="pv-fejl" id="ahfejl" role="alert"></div>
+        <button type="submit" class="knap">Jeg kommer</button>
+        <p class="pv-ah-note">Det er ikke bindende, og I skal ikke melde afbud.</p>
+      </div>
+    </div>
+    <div data-atrin="2" hidden>
+      <h3>Vi glæder os til at se jer</h3>
+      <div class="pv-kvit"><b id="ahTakAntal"></b><div id="ahTakDage"></div></div>
+      <p class="graa" style="font-size:15px;margin:14px 0 0" id="ahTakTekst"></p>
+      <div class="pv-ah-staar" id="ahStaar" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E6B45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Du står allerede på interesselisten.</b> <span>Du skal ikke gøre mere, og du får stadig nyheder om holdene.</span></div></div>
+      <div class="pv-ah-mere" id="ahMere"><div class="kick">Ét skridt mere, hvis du vil</div><h4>Vil I gå på et hold fra februar?</h4><p>Skriv alder og padelniveau på dem, der vil spille. Så ved vi, hvilke hold der er brug for, og I får besked, når tilmeldingen åbner. Det tager et minut.</p><a class="knap" href="#tilmeld">Skriv os på interesselisten</a><small>Står I der allerede, skal I ikke gøre mere</small></div>
+    </div>
+  </form>
+</div></section>
+
 <!-- Tilmeldingen ligger lige under faktabåndet, så den er let at finde nu, hvor der er åbent (Lars 21. november 2026 kl. 10.51). Før lå den lige før spørgsmål og svar (11. november) -->
 <section class="sek pv-tilm" id="tilmeld"><div class="w pv-to">
 <div class="pv-tilm-v">
     <div class="kick"><span class="foer">Interesseliste 2027</span><span class="efter">Forhåndstilmelding 2027</span></div>
-    <h2 class="foer">Skriv dig op som interesseret</h2><h2 class="efter">Skriv jer op</h2>
+    <h2 class="foer ah">Vil du gå på et hold?</h2><h2 class="foer ah-efter">Skriv dig op som interesseret</h2><h2 class="efter">Skriv jer op</h2>
     <!-- Kort tekst og vilkårene foldet sammen, så formularen kommer hurtigt (Lars 4. december 2026 kl. 11.20) -->
     <!-- Interesselisten light, mens tilmeldingen med depositum er lukket (styregruppen 8. december, Lars 11. december 2026) -->
-    <p class="graa foer">Vi starter holdene onsdag 10. februar 2027. I januar holder vi åbent hus hos PadelPit, hvor hele familien kan prøve padel helt uforpligtende. Skriv dig op her, så får du nyheder fra os om åbent hus, holdene og tilmeldingen.</p>
+    <p class="graa foer">Holdene starter onsdag 10. februar 2027. Skriv dig op her, så får du nyheder fra os om holdene, og besked når tilmeldingen åbner.</p>
     <p class="graa efter">Det tager et par minutter. Skriv alle spillere i familien op på én gang, så får I ét tilmeldingsnummer. Bagefter betaler I 500 kr. pr. spiller i depositum i ForeningLet inden for 48 timer. Der er et begrænset antal pladser, kun 8 til 10 på hvert hold. Tilmeldingen lukker 10. december, og alle får svar senest 15. december.</p>
     <details class="pv-regn pv-vilk efter">
     <summary><span>Sådan foregår det, og vilkår for depositum</span><span class="plus" aria-hidden="true">+</span></summary>
@@ -634,7 +732,7 @@ html:not(.aaben) .efter{display:none!important}
   <div class="gitter">
     <div class="kol">
       <details><summary><b>Skal man kunne spille i forvejen?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ikke som barn eller ung. Junior og Junior+ er også for nybegyndere. Voksenholdet kræver padelniveau 1,5. Det betyder, at du kender reglerne og grundslagene, kan serve og kan holde bolden i gang over nettet mindst fem gange med en makker i normalt tempo. Er du voksen og ikke der endnu, så skriv dig på <a href="#tilmeld">interesselisten</a>. Vi vil gerne starte et tilbud til voksne nybegyndere, og bliver vi nok, starter vi det. Det koster ikke noget at stå på listen, og du binder dig ikke.</span></details>
-      <details><summary><b>Hvornår kan vi skrive os op?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Tilmeldingen til holdene åbner igen i januar, og holdene starter onsdag 10. februar 2027. Skriv dig på <a href="#tilmeld">interesselisten</a>, så får du besked, når tilmeldingen åbner, og når du kan melde dig til åbent hus i januar. Alle kan skrive sig på, børn, unge, voksne, nybegyndere og seniorer.</span></details>
+      <details><summary><b>Hvornår kan vi skrive os op?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Tilmeldingen til holdene åbner igen i januar, og holdene starter onsdag 10. februar 2027. Skriv dig på <a href="#tilmeld">interesselisten</a>, så får du besked, når tilmeldingen åbner.<span class="ah"> I januar holder vi åbent hus tre lørdage, og du kan <a href="#aabenthus">melde jer til her</a>.</span> Alle kan skrive sig på, børn, unge, voksne, nybegyndere og seniorer.</span></details>
       <details><summary><b>Kan jeg skrive hele familien op på én gang?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ja. Skriv alle spillere op i samme tilmelding, så får I ét tilmeldingsnummer og betaler depositummet for alle på én gang i ForeningLet. Der er ingen familierabat, så hver spiller betaler sin egen pris.</span></details>
       <details><summary><b>Skal jeg være medlem af RTK?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">Ikke for at skrive dig op. Men for at gå på et hold skal du være medlem. Får du plads, melder du dig ind i ForeningLet, og så følger medlemskabet af PadelPit, gratis adgang til udebanerne i Darup og udendørs tennis med.</span></details>
       <details><summary><b>Hvordan booker vi udebanerne i Darup?</b><span class="plus" aria-hidden="true">+</span></summary><span class="sv">I ForeningLet, klubbens medlemsapp. Du får adgang, når du er blevet medlem, og som medlem spiller du gratis.</span></details>
@@ -687,7 +785,7 @@ html:not(.aaben) .efter{display:none!important}
   <span>Officielle partnere</span>
   <a class="p-racketlife" href="https://racketlife.dk" target="_blank" rel="noopener" aria-label="Racketlife (åbner i ny fane)"><img src="ikoner/racketlife.png" alt=""></a>
 </div>
-<div class="pv-cta" id="cta"><a class="knap foer" href="#tilmeld">Skriv dig op som interesseret</a><a class="knap efter" href="#tilmeld">Skriv dig op</a></div>
+<div class="pv-cta" id="cta"><a class="knap foer ah" href="#aabenthus">Kom til åbent hus i januar</a><a class="knap foer ah-efter" href="#tilmeld">Skriv dig op som interesseret</a><a class="knap efter" href="#tilmeld">Skriv dig op</a></div>
 </main>
 
 <div class="pa-boks" id="aceBoks">
@@ -720,7 +818,7 @@ html:not(.aaben) .efter{display:none!important}
 <script src="konfig.js?v=869b7a78d104"></script>
 <script>window.RTK_SPROG_STANDARD = 'da';</script>
 <script src="sprog.js?v=889007325426"></script>
-<script src="padel_en.js?v=896a21174577"></script>
+<script src="padel_en.js?v=1095ea363a1e"></script>
 <script>
 // Sproget (sprog.js) og små ord, der sættes sammen med navne (12. november 2026)
 window.sprogNu = function () { return (window.RTK_SPROG && window.RTK_SPROG.sprog) || 'da'; };
@@ -1159,8 +1257,67 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     bId = nyId(); knap.disabled = false; knap.textContent = 'Skriv mig op';
     var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     document.getElementById('bTakH').textContent = 'Tak, ' + g('bNavn').split(' ')[0];
-    document.getElementById('bTak').innerHTML = 'Du står nu på interesselisten. Vi har sendt en bekræftelse til <b>' + esc(g('bMail').toLowerCase()) + '</b>. Vi skriver til dig, når der er nyt, blandt andet når du kan melde dig til åbent hus i januar.';
+    var ahAaben = !document.documentElement.classList.contains('ahslut') && ahKommende().length;
+    document.getElementById('bTak').innerHTML = 'Du står nu på interesselisten. Vi har sendt en bekræftelse til <b>' + esc(g('bMail').toLowerCase()) + '</b>' + (ahAaben ? '. Vi skriver til dig, når der er nyt om holdene og tilmeldingen. Du kan melde jer til åbent hus i januar øverst på siden.' : '. Vi skriver til dig, når der er nyt om holdene og tilmeldingen.');
+    // Husker i denne browser, at interesselisten er udfyldt, så takkesiden for åbent hus ikke spørger igen (Lars 30. december 2026). Kun et mærke, ingen oplysninger
+    try { localStorage.setItem('rtk.padel.il', '1'); } catch (e3) { /* privat tilstand */ }
     bform.querySelector('[data-btrin="1"]').hidden = true; bform.querySelector('[data-btrin="2"]').hidden = false;
+  });
+
+  // Åbent hus i januar 2027 (Lars 30. december 2026): dage og tidsrum, mail, ét samlet antal og hvem. Kun en indikation, ikke bindende, ingen afbud.
+  // Motoren: aabentHusNy. Svaret siger ikke, om mailen står på interesselisten. Det ved kun denne browser (rtk.padel.il) og mailen til adressen selv
+  var AH_DAGE = [['0109', '2027-01-09', 'Lørdag 9. januar', '09.01'], ['0116', '2027-01-16', 'Lørdag 16. januar', '16.01'], ['0123', '2027-01-23', 'Lørdag 23. januar', '23.01']];
+  function ahKommende() { return AH_DAGE.filter(function (x) { return Date.now() <= Date.parse(x[1] + 'T13:00:00+01:00'); }); }
+  var ahform = document.getElementById('ahform'), ahId = nyId(), ahAntal = 2;
+  (function () {
+    var boks = document.getElementById('ahDage'), kommende = ahKommende();
+    kommende.forEach(function (x) {
+      var d = document.createElement('div'); d.className = 'pv-ah-dag';
+      d.innerHTML = '<div class="hd"><b>' + x[2] + '</b><span>kl. 9 til 13</span></div><div class="pv-ah-tid" role="group" aria-label="' + x[2] + '">' +
+        '<button type="button" data-tid="' + x[0] + 'a" aria-pressed="false"><b>Først på dagen</b><span>ca. kl. 9 til 11</span></button>' +
+        '<button type="button" data-tid="' + x[0] + 'b" aria-pressed="false"><b>Sidst på dagen</b><span>ca. kl. 11 til 13</span></button></div>';
+      boks.appendChild(d);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#ahDage3 [data-dag]'), function (el) { el.hidden = !kommende.some(function (x) { return x[0] === el.dataset.dag; }); });
+  })();
+  ahform.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tid) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    else if (b.dataset.hvem) Array.prototype.forEach.call(ahform.querySelectorAll('[data-hvem]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    else if (b.id === 'ahMinus' || b.id === 'ahPlus') { ahAntal = Math.max(1, Math.min(20, ahAntal + (b.id === 'ahPlus' ? 1 : -1))); document.getElementById('ahAntal').textContent = ahAntal; }
+    else return;
+    document.getElementById('ahfejl').textContent = '';
+  });
+  ahform.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var knap = ahform.querySelector('button[type=submit]'); if (knap.disabled) return;
+    var f = document.getElementById('ahfejl'), mail = document.getElementById('ahMail').value.trim();
+    var tider = Array.prototype.map.call(ahform.querySelectorAll('[data-tid][aria-pressed=true]'), function (b) { return b.dataset.tid; });
+    var hv = ahform.querySelector('[data-hvem][aria-pressed=true]');
+    if (!tider.length) { f.textContent = 'Vælg mindst én dag og et tidsrum.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { f.textContent = 'Skriv en mail, vi kan sende bekræftelsen til.'; return; }
+    if (!hv) { f.textContent = 'Vælg, om det er børn, voksne eller begge, der kommer.'; return; }
+    if (!document.getElementById('ahPrivat').checked) { f.textContent = 'Sæt flueben ved, at du har læst, hvordan RTK bruger oplysningerne.'; return; }
+    f.textContent = '';
+    window.__aabenthus = { mail: mail, tider: tider, antal: ahAntal, hvem: hv.dataset.hvem, nyheder: document.getElementById('ahNyheder').checked, privat: true, kilde: kilde, web: document.getElementById('ahWeb').value, sprog: sprogNu() };
+    knap.disabled = true; knap.textContent = 'Sender …';
+    try { await motor('aabentHusNy', window.__aabenthus, ahId); }
+    catch (err) { f.textContent = err.message; knap.disabled = false; knap.textContent = 'Jeg kommer'; return; }
+    ahId = nyId(); knap.disabled = false; knap.textContent = 'Jeg kommer';
+    document.getElementById('ahTakAntal').textContent = ahAntal + (ahAntal === 1 ? ' person' : ' personer') + ' til åbent hus';
+    var liste = document.getElementById('ahTakDage'); liste.textContent = '';
+    AH_DAGE.forEach(function (x) { ['a', 'b'].forEach(function (t) {
+      if (tider.indexOf(x[0] + t) < 0) return;
+      var l = document.createElement('div'); l.textContent = x[2] + (t === 'a' ? ', først på dagen' : ', sidst på dagen'); liste.appendChild(l);
+    }); });
+    var tt = document.getElementById('ahTakTekst'), bm = document.createElement('b');
+    tt.textContent = 'PadelPit, Københavnsvej 136B, midt i Roskilde. Det er ikke bindende, så kom, hvis I kan. Vi har sendt det hele til '; bm.textContent = mail.toLowerCase(); tt.appendChild(bm); tt.appendChild(document.createTextNode('.'));
+    var staar = false; try { staar = localStorage.getItem('rtk.padel.il') === '1'; } catch (e2) { /* privat tilstand */ }
+    document.getElementById('ahStaar').hidden = !staar; document.getElementById('ahMere').hidden = staar;
+    // Mailen følger med ned til interesselisten, så den ikke skal skrives igen
+    var bMail = document.getElementById('bMail'); if (bMail && !bMail.value) bMail.value = mail;
+    ahform.querySelector('[data-atrin="1"]').hidden = true; ahform.querySelector('[data-atrin="2"]').hidden = false;
+    if (ahform.scrollIntoView) ahform.scrollIntoView({ block: 'center' });
   });
 
   // Nedtælling til forhåndstilmeldingen lukker 10. december 2026 kl. 23.59 (Lars 12. november 2026 kl. 13.27) (samme som padel.vl.lukker i motoren).
@@ -1169,9 +1326,22 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     var ur = document.getElementById('ur'); if (!ur) return;
     var SLUT = new Date('2026-12-10T23:59:00+01:00').getTime(), START = Date.parse('2027-02-10T15:00:00+01:00'), felter = {};
     var foer = !document.documentElement.classList.contains('aaben'), MAAL = foer ? START : SLUT;
-    ur.setAttribute('aria-label', foer ? 'Tid til første træning' : 'Tid til forhåndstilmeldingen lukker');
-    ur.querySelectorAll('[data-n]').forEach(function (b) { felter[b.dataset.n] = b; });
+    // Mens der er åbent hus i januar, tæller uret ned til næste åbent hus kl. 9, og boksen viser datoen (Lars 30. december 2026)
+    var medAh = foer && !document.documentElement.classList.contains('ahslut'), urHtml = ur.innerHTML;
+    function hentFelter() { ur.querySelectorAll('[data-n]').forEach(function (b) { felter[b.dataset.n] = b; }); }
+    ur.setAttribute('aria-label', medAh && ahKommende().length ? 'Tid til næste åbent hus' : foer ? 'Tid til første træning' : 'Tid til forhåndstilmeldingen lukker');
+    hentFelter();
     function tik() {
+      var ah = medAh ? ahKommende()[0] : null;
+      if (ah) {
+        var dato = document.getElementById('ahDato'); if (dato && dato.textContent !== ah[3]) dato.textContent = ah[3];
+        MAAL = Date.parse(ah[1] + 'T09:00:00+01:00');
+        if (Date.now() >= MAAL) { ur.className = 'ur slut'; ur.textContent = 'Vi har åbent nu'; setTimeout(tik, 30000); return; }
+        if (ur.className !== 'ur') { ur.className = 'ur'; ur.innerHTML = urHtml; hentFelter(); }
+      } else if (medAh) {
+        MAAL = START; ur.setAttribute('aria-label', 'Tid til første træning');
+        if (ur.className !== 'ur') { ur.className = 'ur'; ur.innerHTML = urHtml; hentFelter(); }
+      }
       var t = Math.floor((MAAL - Date.now()) / 1000);
       // Når forhåndstilmeldingen åbner, mens siden er åben, vises formularen (Lars 12. november 2026 kl. 13.11)
       if (foer && t <= 0) { ur.className = 'ur slut'; ur.textContent = 'Vi er i gang'; return; }
@@ -1194,7 +1364,7 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
       document.documentElement.classList.toggle('cta-vist', !cta.classList.contains('skjult'));
       if (cta.offsetHeight) document.documentElement.style.setProperty('--cta-h', cta.offsetHeight + 'px');
     });
-    ['pv-hero', 'sek pv-tilm', 'sek pv-andre', 'pv-skriv'].forEach(function (c) { var el = document.querySelector('[class="' + c + '"]'); if (el) io.observe(el); });
+    ['pv-hero', 'sek pv-ah foer ah', 'sek pv-tilm', 'sek pv-andre', 'pv-skriv'].forEach(function (c) { var el = document.querySelector('[class="' + c + '"]'); if (el) io.observe(el); });
   }
 })();
 </script>
@@ -1261,7 +1431,7 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
     var href = a.getAttribute('href') || '';
     if (/padelpit\.halbooking/.test(href)) window.padelHaendelse('padelpit');
     else if (/google\.com\/maps/.test(href)) window.padelHaendelse('findvej');
-    else if (href === '#tilmeld' || href === '#andre') window.padelHaendelse('cta');
+    else if (href === '#tilmeld' || href === '#andre' || href === '#aabenthus') window.padelHaendelse('cta');
     if (a.id === 'aceKnap') window.padelHaendelse('ace');
     if (a.id === 'introLyd') window.padelHaendelse('lyd');
     if (a.matches && a.matches('.sprog button, .sprog a')) window.padelHaendelse('sprog-' + ((a.textContent || '').trim().toLowerCase().slice(0, 2)));
@@ -1274,7 +1444,7 @@ window.sprogOrd = function (da, en) { return window.sprogNu() === 'en' ? en : da
   }, true);
   document.addEventListener('focusin', function (e) {
     var f = e.target.form; if (!f || !f.id || startet[f.id]) return;
-    if (['bform', 'form', 'iform', 'sform'].indexOf(f.id) < 0) return;
+    if (['bform', 'form', 'iform', 'sform', 'ahform'].indexOf(f.id) < 0) return;
     startet[f.id] = true; window.padelHaendelse('start-' + f.id);
   });
   var v = document.getElementById('intro');

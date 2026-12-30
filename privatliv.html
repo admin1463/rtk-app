@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="bd25c16d6322">
+<meta name="rtk-version" content="e9e19073e963">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -81,6 +81,9 @@ html:not(.kun-padel) .kun-padel-vis{display:none !important}
         <li data-t="padelI2"></li>
         <li data-t="padelI3"></li>
         <li data-t="padelI4"></li>
+        <!-- Åbent hus i januar 2027 og mærket i browseren (30. december 2026) -->
+        <li data-t="padelI5"></li>
+        <li data-t="padelI6"></li>
       </ul>
       <!-- Interesselisten (11. december 2026). Forhåndstilmeldingen er lukket, men familierne står stadig i systemet -->
       <h3 data-t="padelForH"></h3>
@@ -259,7 +262,7 @@ window.TEKSTER = {
     hjaelp: 'Klubben bruger databehandlere til at drive Mit RTK, fx til at opbevare data, sende sms og notifikationer og til AI-hjælperen Ace. De må kun bruge oplysningerne efter klubbens anvisning, og klubben har databehandleraftaler med dem. Nogle af dem kan behandle oplysninger uden for EU. Det sker kun med de garantier, databeskyttelsesreglerne kræver.',
     telefonH: 'På din telefon',
     telefon: 'Mit RTK gemmer dit login, hvem du er (så siden kan gå i gang med det samme), dit valg af sprog, at du har set velkomsten, og i 30 minutter din samtale med Ace. Der er ingen cookies til statistik eller reklame.',
-    spmH: 'Spørgsmål til privatliv', version: 'Opdateret 11. december 2026. Version 3.3 med interesselisten til padel.',
+    spmH: 'Spørgsmål til privatliv', version: 'Opdateret 30. december 2026. Version 3.4 med åbent hus i padel.',
     gem6: 'Ace, klubbens AI-hjælper: se afsnittet om Ace nedenfor.',
     gem7: 'Beskeder: dine valg af beskeder, og om du har sagt ja til nyheder.',
     gem8: 'Personale og frivillige: din rolle, det du registrerer (fx bolde, opstrengninger og privattimer), og for trænere dit valg af arbejdstøj med størrelser og værdien til skatten. Trænere kan selv lave en profil med billede, som medlemmerne kan se.',
@@ -290,6 +293,8 @@ window.TEKSTER = {
     padelI2: 'Hvorfor: for at sende dig nyheder om padel i RTK, fx åbent hus, holdene og tilmeldingen, og for at se, hvilke hold der er brug for. Du har sagt ja til nyhederne med et flueben, og det gemmes med tidspunktet.',
     padelI3: 'Hvem ser det: kun Styregruppen for padel, Padel Team og klubbens administratorer. Oplysningerne gives ikke videre, heller ikke til klubbens partnere.',
     padelI4: 'Hvor længe: vil du af listen, så skriv til sportschef@roskildetennisklub.dk, så sletter vi dig senest en måned efter. Ellers sletter vi oplysningerne senest 12 måneder efter, at du skrev dig op.',
+    padelI5: 'Åbent hus i januar 2027: melder du jer til åbent hus, gemmer vi din mail, hvilke dage og tidsrum I regner med at komme, hvor mange I er, om det er børn, voksne eller begge, om du har sagt ja til nyheder, og et kampagnenavn fra linket, hvis der er et. Vi gemmer ingen navne. Vi bruger det til at se, cirka hvor mange der kommer hvornår, og til at sende dig en bekræftelse. Har du sat flueben ved nyheder, skriver vi også til dig om padel i RTK. Kun Styregruppen for padel, Padel Team og klubbens administratorer ser det. Tilmeldingerne til åbent hus slettes senest tre måneder efter sidste åbent hus. Har du sagt ja til nyheder, gemmer vi din mail til nyhederne, indtil du melder fra, dog højst 12 måneder.',
+    padelI6: 'Et mærke i din browser: når du har skrevet dig på interesselisten, husker din browser det, så siden ikke spørger dig igen, når du melder jer til åbent hus. Mærket indeholder ingen oplysninger om dig og sendes ikke til klubben. Du kan fjerne det ved at slette browserens data for siden.',
     padelForH: 'Forhåndstilmeldingen (åben 18. november til 10. december 2026)',
     padelForIntro: 'De familier, der tilmeldte sig, står stadig i systemet. For dem gælder dette:',
     padelAndetH: 'Også på padelsiden',
@@ -342,7 +347,7 @@ window.TEKSTER = {
     hjaelp: 'The club uses data processors to run Mit RTK, for example to store data, send text messages and notifications, and for the AI assistant Ace. They may only use the data as instructed by the club, and the club has data processing agreements with them. Some of them may process data outside the EU. This only happens with the safeguards that data protection rules require.',
     telefonH: 'On your phone',
     telefon: 'Mit RTK stores your login, who you are (so the page can start straight away), your choice of language, that you have seen the welcome and, for 30 minutes, your conversation with Ace. There are no cookies for statistics or advertising.',
-    spmH: 'Questions about privacy', version: 'Updated 11 December 2026. Version 3.3 with the padel interest list.',
+    spmH: 'Questions about privacy', version: 'Updated 30 December 2026. Version 3.4 with the padel open house.',
     gem6: 'Ace, the club’s AI assistant: see the section about Ace below.',
     gem7: 'Messages: your message choices and whether you have said yes to news.',
     gem8: 'Staff and volunteers: your role, what you register (for example balls, stringing and private lessons), and for coaches your choice of work clothing with sizes and the value for tax purposes. Coaches can create a profile with a photo that members can see.',
@@ -373,6 +378,8 @@ window.TEKSTER = {
     padelI2: 'Why: to send you news about padel at RTK, e.g. open house, the teams and sign-up, and to see which teams are needed. You agreed to the news with a tick, and this is stored with the time.',
     padelI3: 'Who sees it: only the padel Steering Group, Padel Team and the club administrators. The information is not passed on, not even to the club’s partners.',
     padelI4: 'How long: if you want to leave the list, write to sportschef@roskildetennisklub.dk and we will delete you within a month. Otherwise we delete the information no later than 12 months after you signed up.',
+    padelI5: 'Open house in January 2027: if you sign up for the open house, we store your email, which days and time slots you expect to come, how many you are, whether it is children, adults or both, whether you said yes to news, and a campaign name from the link, if there is one. We store no names. We use it to see roughly how many will come and when, and to send you a confirmation. If you ticked news, we also write to you about padel at RTK. Only the padel Steering Group, Padel Team and the club administrators see it. Open house sign-ups are deleted no later than three months after the last open house. If you said yes to news, we keep your email for the news until you unsubscribe, but no longer than 12 months.',
+    padelI6: 'A mark in your browser: when you have joined the interest list, your browser remembers it, so the page does not ask you again when you sign up for the open house. The mark contains no information about you and is not sent to the club. You can remove it by deleting the browser data for the site.',
     padelForH: 'Pre-registration (open 18 November to 10 December 2026)',
     padelForIntro: 'The families who signed up are still in the system. For them, the following applies:',
     padelAndetH: 'Also on the padel page',
@@ -407,14 +414,14 @@ if (window.RTK_KONFIG && window.RTK_KONFIG.miljoe === 'produktion') {
     gem8: 'Personale og frivillige: din rolle, det du registrerer (fx bolde og opstrengninger), og for trænere dit valg af arbejdstøj med størrelser og værdien til skatten.',
     hjaelp: 'Klubben bruger databehandlere til at drive Mit RTK, fx til at opbevare data og sende sms og mails. De må kun bruge oplysningerne efter klubbens anvisning, og klubben har databehandleraftaler med dem. Nogle af dem kan behandle oplysninger uden for EU. Det sker kun med de garantier, databeskyttelsesreglerne kræver.',
     telefon: 'Mit RTK gemmer dit login, hvem du er (så siden kan gå i gang med det samme), dit valg af sprog og at du har set velkomsten. Der er ingen cookies til statistik eller reklame.',
-    version: '11. december 2026. Version 3.3 med interesselisten til padel, turneringer og padel for personale og frivillige.'
+    version: '30. december 2026. Version 3.4 med åbent hus og interesselisten til padel, turneringer og padel for personale og frivillige.'
   });
   Object.assign(window.TEKSTER.en, {
     gem1: 'Login for staff and volunteers: your name, your mobile number and possibly your email. You log in with a code sent by text message, and your phone remembers your login for up to 30 days.',
     gem8: 'Staff and volunteers: your role, what you register (for example balls and stringings), and for coaches your choice of work clothing with sizes and the value for tax purposes.',
     hjaelp: 'The club uses data processors to run Mit RTK, for example to store data and send text messages and emails. They may only use the data as instructed by the club, and the club has data processing agreements with them. Some of them may process data outside the EU. This only happens with the safeguards that data protection rules require.',
     telefon: 'Mit RTK stores your login, who you are (so the page can start straight away), your choice of language and that you have seen the welcome. There are no cookies for statistics or advertising.',
-    version: '11 December 2026. Version 3.3 with the padel interest list, tournaments and padel for staff and volunteers.'
+    version: '30 December 2026. Version 3.4 with the padel open house and interest list, tournaments and padel for staff and volunteers.'
   });
   document.addEventListener('DOMContentLoaded', function () {
     var skjul = function (e) { if (e) e.style.display = 'none'; };
@@ -443,14 +450,14 @@ if (window.RTK_KONFIG && window.RTK_KONFIG.miljoe === 'produktion') {
     introB: 'gælder også: hvem der er dataansvarlig, dine rettigheder, og hvordan du klager.',
     hjaelp: 'Klubben bruger databehandlere til at opbevare oplysningerne og sende mails. De må kun bruge oplysningerne efter klubbens anvisning, og klubben har databehandleraftaler med dem. Nogle af dem kan behandle oplysninger uden for EU. Det sker kun med de garantier, databeskyttelsesreglerne kræver.',
     // Godkendt af Lars som klubbens systemansvarlige 11. november 2026 kl. 15.34, så intet udkastmærke her
-    version: '11. december 2026, med interesselisten. Godkendt af klubbens systemansvarlige.'
+    version: '30. december 2026, med åbent hus. Godkendt af klubbens systemansvarlige.'
   });
   Object.assign(T.en, {
     titel: 'Privacy on the padel page · Mit RTK', h1: 'Privacy on the padel page',
     introA: 'This is how Roskilde Tennis Klub uses what you write on mitrtk.dk/padel. The club’s',
     introB: 'also applies: who the data controller is, your rights and how to complain.',
     hjaelp: 'The club uses data processors to store the data and send emails. They may only use the data as instructed by the club, and the club has data processing agreements with them. Some of them may process data outside the EU. This only happens with the safeguards that data protection rules require.',
-    version: '11 December 2026, with the interest list. Approved by the club’s system owner.'
+    version: '30 December 2026, with the open house. Approved by the club’s system owner.'
   });
   // Boksen med versionen vises ikke på padelsiden (Lars 11. december 2026 kl. 13.11)
   var kort = document.querySelector('.card.kontakt'); if (kort) kort.style.display = 'none';
