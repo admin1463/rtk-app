@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="83b34c1857a6">
+<meta name="rtk-version" content="96d1fdeca398">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -56,6 +56,13 @@
 .vl-m{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:#F8EFDB;color:#7A5A12}.vl-m.ok{background:#E7F3EC;color:#1E6B45}.vl-m.af{background:var(--soft);color:var(--muted)}
 .vl-bok{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.vl-bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px}.vl-bh b{font-size:16px}
 .vl-giv{display:flex;gap:8px;margin-top:8px}.vl-giv select{flex:1;min-width:0}
+/* Åbent hus: tilmeldte pr. dag og tidsrum (Lars 30. december 2026) */
+.ah-tid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ah-tid .ah-l b{font-size:15px}.ah-tid .ah-l span{font-size:13px;color:var(--muted);margin-left:2px}
+.ah-tid .ah-n{text-align:right;white-space:nowrap}.ah-tid .ah-n b{font-size:22px}.ah-tid .ah-n span{font-size:12px;color:var(--muted)}
+.ah-bar{grid-column:1 / -1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.ah-bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
+.ah-sum{font-size:13px;color:var(--muted);margin:8px 0 0}
+.vl-rv .ah-dage{display:block;font-size:13px;color:var(--muted)}
 /* Faner i to rækker og Om projektet (8. november 2026) */
 .pd-faner{margin:0 0 12px}.pd-fgr{margin:0 0 4px}.pd-fl{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 4px}
 .pd-faner .tabs{flex-wrap:wrap;margin:0;gap:6px}
@@ -162,6 +169,7 @@
           <button type="button" role="tab" id="fane-ideer" aria-selected="false" data-fane="ideer">Idéboks</button>
           <button type="button" role="tab" id="fane-personer" aria-selected="false" data-fane="personer">Personer</button>
           <button type="button" role="tab" id="fane-vl" aria-selected="false" data-fane="venteliste" class="hidden">Venteliste</button>
+          <button type="button" role="tab" id="fane-ah" aria-selected="false" data-fane="aabenthus" class="hidden">Åbent hus</button>
         </div></div>
       <div class="pd-fgr"><span class="pd-fl" id="flProjekt">Om projektet</span>
         <div class="tabs" role="tablist" aria-labelledby="flProjekt">
@@ -211,6 +219,8 @@
     <section id="vOek" class="hidden"></section>
     <!-- Venteliste fra mitrtk.dk/padel (trin 2, Lars 11. november 2026, mockup padel_venteliste_fane.png) -->
     <section id="vVl" class="hidden"></section>
+    <!-- Åbent hus i januar 2027: tilmeldte pr. dag og tidsrum (Lars 30. december 2026) -->
+    <section id="vAh" class="hidden"></section>
   </div>
   </div>
   <div class="wrap partnere">
@@ -235,7 +245,7 @@
 </footer>
 
 <script src="../konfig.js?v=869b7a78d104"></script>
-<script src="../adminpin.js?v=072d3999ca21"></script>
+<script src="../adminpin.js?v=77a0b0b4d17a"></script>
 <script src="../visning.js?v=491810b71d5d"></script>
 <script src="../niveauer.js?v=4cc686edce45"></script>
 <script src="../profilkort.js?v=c76b2fa856d0"></script>
@@ -357,9 +367,9 @@ const iFilter = (p) => !FILTRE[filter] || !FILTRE[filter].typer || FILTRE[filter
 // ---------- Faner og ruter: #kalender  #k/<id>  #ny  #ret/<id>  #chat  #chat/ny  #personer (og det gamle #holdet)
 document.querySelectorAll('#faner button').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.fane; }));
 window.addEventListener('hashchange', rute);
-const FANE_AF = { vChat: 'chat', vHoldet: 'personer', vFormaal: 'formaal', vOrg: 'org', vRef: 'referater', vIde: 'ideer', vBil: 'billeder', vOek: 'oekonomi', vVl: 'venteliste' };
+const FANE_AF = { vChat: 'chat', vHoldet: 'personer', vFormaal: 'formaal', vOrg: 'org', vRef: 'referater', vIde: 'ideer', vBil: 'billeder', vOek: 'oekonomi', vVl: 'venteliste', vAh: 'aabenthus' };
 function vis(id) {
-  ['vKalender', 'vPunkt', 'vForm', 'vChat', 'vHoldet', 'vFormaal', 'vOrg', 'vRef', 'vIde', 'vBil', 'vOek', 'vVl'].forEach((v) => $(v).classList.toggle('hidden', v !== id));
+  ['vKalender', 'vPunkt', 'vForm', 'vChat', 'vHoldet', 'vFormaal', 'vOrg', 'vRef', 'vIde', 'vBil', 'vOek', 'vVl', 'vAh'].forEach((v) => $(v).classList.toggle('hidden', v !== id));
   const fane = FANE_AF[id] || 'kalender';
   document.querySelectorAll('#faner button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.fane === fane)));
 }
@@ -367,6 +377,7 @@ function rute() {
   if (!data) return;
   $('fane-oek').classList.toggle('hidden', !erFuld());
   $('fane-vl').classList.toggle('hidden', !erFuld());
+  $('fane-ah').classList.toggle('hidden', !erFuld());
   const h = location.hash.replace(/^#/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch (e) { return ''; } });
   if (h[0] === 'k' && h[1]) return visPunkt(h[1]);
   if (h[0] === 'ny' && erAdmin()) return visForm(null, h[1] || '');
@@ -385,6 +396,7 @@ function rute() {
   if (h[0] === 'ide' && h[1] === 'ny') return visIdeNy();
   if (h[0] === 'ide' && h[1]) return visIde(h[1]);
   if (h[0] === 'venteliste') return visVl(h[1] || 'liste');
+  if (h[0] === 'aabenthus') return visAh();
   if (h[0] === 'vl' && h[1]) return visVlFam(h[1]);
   if (h[0] === 'oekonomi') return visOek(h[1] === 'filer' ? 'filer' : 'forud', h[1] === 'ret' && erAdmin() ? (h[2] || 'ny') : '');
   vis('vKalender'); tegnKalender();
@@ -1227,6 +1239,44 @@ async function visVl(del) {
     $('vlSend').disabled = true; besked($('vlMsg'), 'Sender …', '');
     try { const r = await motor('padel', 'vlSendTilbud', {}, nyId()); vlData = r.liste; await visVl('liste'); besked($('vlMsg'), r.sendt + ' tilbud sendt.', 'ok'); }
     catch (err) { besked($('vlMsg'), err.message, 'err'); $('vlSend').disabled = false; }
+  });
+}
+// ---------- Åbent hus i januar 2027 (Lars 30. december 2026 kl. 10.59): hvor mange regner med at komme hvilken dag og i hvilket tidsrum
+// Tilmeldingerne fra rtkpadel.dk og mitrtk.dk/padel. Kun Styregruppen og Padel Team. Tallene er en indikation: tilmeldingen er ikke bindende.
+// Persondata (mails), så intet lægges i Firebase: fanen spørger altid motoren.
+let ahData = null;
+const AH_TID = { a: 'først', b: 'sidst' };
+const ahDagKort = (k) => Number(k.slice(2, 4)) + '. jan ' + AH_TID[k.slice(4)];
+async function visAh() {
+  vis('vAh');
+  if (!erFuld()) { $('vAh').innerHTML = '<p class="hint">Åbent hus er kun for Styregruppen og Padel Team.</p>'; return; }
+  if (!ahData) $('vAh').innerHTML = '<p class="hint">Henter …</p>';
+  try { ahData = await motor('padel', 'ah', {}); } catch (err) { $('vAh').innerHTML = fejlHtml(err); return; }
+  const d = ahData, i = d.ialt, pers = (n) => n + (n === 1 ? ' person' : ' personer'), tilm = (n) => n + (n === 1 ? ' tilmelding' : ' tilmeldinger');
+  const maks = Math.max(1, ...d.dage.map((x) => Math.max(x.a.personer, x.b.personer)));
+  let h = '<p class="hint" style="margin:0 0 8px">&#128274; Kun Styregruppen og Padel Team. Tallene er en indikation. Tilmeldingen er ikke bindende, og ingen melder afbud.</p>';
+  h += '<div class="vl-tal"><div><b>' + i.tilmeldinger + '</b><span>tilmeldinger</span></div><div><b>' + i.personer + '</b><span>personer</span></div><div><b>' + i.paaListen + '</b><span>på interesselisten</span></div><div><b>' + i.nyheder + '</b><span>ja til nyheder</span></div></div>';
+  h += d.dage.map((x) => {
+    const tid = (t, navn, kl) => '<div class="ah-tid"><div class="ah-l"><b>' + navn + '</b> <span>' + kl + '</span></div><div class="ah-n"><b>' + x[t].personer + '</b> <span>' + (x[t].personer === 1 ? 'person' : 'personer') + ' · ' + tilm(x[t].tilmeldinger) + '</span></div>'
+      + '<div class="ah-bar" aria-hidden="true"><i style="width:' + Math.round(100 * x[t].personer / maks) + '%"></i></div></div>';
+    const hvem = [['Børn', 'børn'], ['Voksne', 'voksne'], ['Begge', 'børn og voksne sammen']].filter((v) => x.hvem[v[0]]).map((v) => x.hvem[v[0]] + ' ' + v[1]).join(', ');
+    return '<div class="vl-bok" data-ahdag="' + esc(x.k) + '"><div class="vl-bh"><b>' + esc(x.navn) + '</b><span class="vl-m' + (x.slut ? ' af' : '') + '">' + (x.slut ? 'Afholdt' : 'kl. 9 til 13') + '</span></div>'
+      + tid('a', 'Først på dagen', 'ca. kl. 9 til 11') + tid('b', 'Sidst på dagen', 'ca. kl. 11 til 13')
+      + '<p class="ah-sum">' + (x.tilmeldinger ? 'I alt den dag: <b>' + pers(x.personer) + '</b> i ' + tilm(x.tilmeldinger) + (hvem ? '. Heraf ' + esc(hvem) + '.' : '.') : 'Ingen har meldt sig til den dag endnu.') + '</p></div>';
+  }).join('');
+  h += '<h2 class="lille" style="margin:16px 0 2px">Tilmeldinger</h2>';
+  h += d.liste.length ? d.liste.map((x) => '<div class="vl-rk" style="cursor:default"><div class="vl-rv"><b>' + esc(x.mail) + '</b><span>' + esc(pers(x.antal) + ' · ' + x.hvem) + '</span><span class="ah-dage">' + esc(x.tider.map(ahDagKort).join(', ')) + '</span></div>'
+      + '<div class="vl-rh">' + (x.paaListen ? '<span class="vl-m ok">På interesselisten</span>' : '') + (x.nyheder ? '<span class="vl-m">Ja til nyheder</span>' : '') + '<span class="vl-nr">' + esc(x.tid.slice(0, 10)) + '</span></div></div>').join('')
+    : '<p class="hint">Ingen har meldt sig til endnu.</p>';
+  h += '<div class="pd-knapper"><button type="button" class="ghost small" id="ahOpdater">Opdatér</button> <button type="button" class="ghost small" id="ahCsv"' + (d.liste.length ? '' : ' disabled') + '>Hent som regneark</button> <button type="button" class="ghost small" id="ahMails"' + (i.nyheder ? '' : ' disabled') + '>Kopiér mails med ja til nyheder</button></div><p class="msg" id="ahMsg"></p>';
+  h += '<p class="hint">Har en tilmelding valgt begge tidsrum samme dag, tæller den med i begge tidsrum, men kun én gang i dagens samlede tal. Skriver nogen sig til igen med samme mail, gælder kun den nyeste. "Ja til nyheder" skal med, når I sender nyhedsbreve (brug Bcc), også når de ikke står på interesselisten.</p>';
+  $('vAh').innerHTML = h;
+  $('ahOpdater').addEventListener('click', () => visAh());
+  $('ahCsv').addEventListener('click', () => vlCsv([['Mail', 'Antal', 'Hvem', '9. jan først', '9. jan sidst', '16. jan først', '16. jan sidst', '23. jan først', '23. jan sidst', 'Ja til nyheder', 'På interesselisten', 'Tilmeldt', 'Kilde', 'Sprog']]
+    .concat(d.liste.map((x) => [x.mail, x.antal, x.hvem].concat(['0109a', '0109b', '0116a', '0116b', '0123a', '0123b'].map((k) => x.tider.indexOf(k) >= 0 ? x.antal : ''), [x.nyheder ? 'Ja' : 'Nej', x.paaListen ? 'Ja' : 'Nej', x.tid, x.kilde, x.sprog]))), 'aabent_hus_padel.csv'));
+  $('ahMails').addEventListener('click', async () => {
+    const m = [...new Set(d.liste.filter((x) => x.nyheder).map((x) => x.mail))].join(', ');
+    try { await navigator.clipboard.writeText(m); besked($('ahMsg'), 'Mails kopieret: ' + m.split(', ').filter(Boolean).length, 'ok'); } catch (e) { besked($('ahMsg'), m, ''); }
   });
 }
 async function visVlFam(nr) {
