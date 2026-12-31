@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da">
 <head>
-<meta name="rtk-version" content="96d1fdeca398">
+<meta name="rtk-version" content="9a7c12855272">
 <script src="/opdater.js?v=f299a739b234" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -63,6 +63,19 @@
 .ah-bar{grid-column:1 / -1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.ah-bar i{display:block;height:100%;border-radius:99px;background:var(--teal)}
 .ah-sum{font-size:13px;color:var(--muted);margin:8px 0 0}
 .vl-rv .ah-dage{display:block;font-size:13px;color:var(--muted)}
+/* Besøg: trafik og tilmeldinger fra rtkpadel.dk og mitrtk.dk/padel (Lars 31. december 2026) */
+.bs-dia{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--line);margin:8px 0 2px}
+.bs-dia div{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+.bs-dia i{display:block;background:var(--teal);border-radius:3px 3px 0 0}.bs-dia i.t{background:var(--pink);border-radius:3px 3px 0 0;min-height:4px}.bs-dia i.t+i{border-radius:0}
+.bs-akse{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.bs-forkl{font-size:12px;color:var(--muted);margin:4px 0 0}.bs-forkl i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--teal);margin:0 4px 0 0;vertical-align:-1px}.bs-forkl i.t{background:var(--pink);margin-left:12px}
+.bs-rk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.bs-rk:first-of-type{border-top:0}.bs-rk span{font-size:14px;overflow-wrap:anywhere}.bs-rk b{font-size:15px;white-space:nowrap;text-align:right}.bs-rk b small{font-size:12px;font-weight:500;color:var(--muted)}
+.bs-rk .ah-bar{height:8px}.bs-rk .ah-bar i.t{background:var(--pink)}
+.bs-to{display:grid;gap:0 14px}@media (min-width:900px){.bs-to{grid-template-columns:1fr 1fr}}
+.bs-tab{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.bs-tab th,.bs-tab td{padding:5px 4px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.bs-tab th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}.bs-tab th:first-child,.bs-tab td:first-child{text-align:left}
+.bs-det summary{cursor:pointer;font-weight:600;padding:8px 0}
 /* Faner i to rækker og Om projektet (8. november 2026) */
 .pd-faner{margin:0 0 12px}.pd-fgr{margin:0 0 4px}.pd-fl{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 4px}
 .pd-faner .tabs{flex-wrap:wrap;margin:0;gap:6px}
@@ -170,6 +183,7 @@
           <button type="button" role="tab" id="fane-personer" aria-selected="false" data-fane="personer">Personer</button>
           <button type="button" role="tab" id="fane-vl" aria-selected="false" data-fane="venteliste" class="hidden">Venteliste</button>
           <button type="button" role="tab" id="fane-ah" aria-selected="false" data-fane="aabenthus" class="hidden">Åbent hus</button>
+          <button type="button" role="tab" id="fane-bs" aria-selected="false" data-fane="besoeg" class="hidden">Besøg</button>
         </div></div>
       <div class="pd-fgr"><span class="pd-fl" id="flProjekt">Om projektet</span>
         <div class="tabs" role="tablist" aria-labelledby="flProjekt">
@@ -221,6 +235,8 @@
     <section id="vVl" class="hidden"></section>
     <!-- Åbent hus i januar 2027: tilmeldte pr. dag og tidsrum (Lars 30. december 2026) -->
     <section id="vAh" class="hidden"></section>
+    <!-- Besøg: trafik, kilder og tragten fra besøg til tilmelding (Lars 31. december 2026) -->
+    <section id="vBs" class="hidden"></section>
   </div>
   </div>
   <div class="wrap partnere">
@@ -367,9 +383,9 @@ const iFilter = (p) => !FILTRE[filter] || !FILTRE[filter].typer || FILTRE[filter
 // ---------- Faner og ruter: #kalender  #k/<id>  #ny  #ret/<id>  #chat  #chat/ny  #personer (og det gamle #holdet)
 document.querySelectorAll('#faner button').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.fane; }));
 window.addEventListener('hashchange', rute);
-const FANE_AF = { vChat: 'chat', vHoldet: 'personer', vFormaal: 'formaal', vOrg: 'org', vRef: 'referater', vIde: 'ideer', vBil: 'billeder', vOek: 'oekonomi', vVl: 'venteliste', vAh: 'aabenthus' };
+const FANE_AF = { vChat: 'chat', vHoldet: 'personer', vFormaal: 'formaal', vOrg: 'org', vRef: 'referater', vIde: 'ideer', vBil: 'billeder', vOek: 'oekonomi', vVl: 'venteliste', vAh: 'aabenthus', vBs: 'besoeg' };
 function vis(id) {
-  ['vKalender', 'vPunkt', 'vForm', 'vChat', 'vHoldet', 'vFormaal', 'vOrg', 'vRef', 'vIde', 'vBil', 'vOek', 'vVl', 'vAh'].forEach((v) => $(v).classList.toggle('hidden', v !== id));
+  ['vKalender', 'vPunkt', 'vForm', 'vChat', 'vHoldet', 'vFormaal', 'vOrg', 'vRef', 'vIde', 'vBil', 'vOek', 'vVl', 'vAh', 'vBs'].forEach((v) => $(v).classList.toggle('hidden', v !== id));
   const fane = FANE_AF[id] || 'kalender';
   document.querySelectorAll('#faner button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.fane === fane)));
 }
@@ -378,6 +394,7 @@ function rute() {
   $('fane-oek').classList.toggle('hidden', !erFuld());
   $('fane-vl').classList.toggle('hidden', !erFuld());
   $('fane-ah').classList.toggle('hidden', !erFuld());
+  $('fane-bs').classList.toggle('hidden', !erFuld());
   const h = location.hash.replace(/^#/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch (e) { return ''; } });
   if (h[0] === 'k' && h[1]) return visPunkt(h[1]);
   if (h[0] === 'ny' && erAdmin()) return visForm(null, h[1] || '');
@@ -397,6 +414,7 @@ function rute() {
   if (h[0] === 'ide' && h[1]) return visIde(h[1]);
   if (h[0] === 'venteliste') return visVl(h[1] || 'liste');
   if (h[0] === 'aabenthus') return visAh();
+  if (h[0] === 'besoeg') return visBs();
   if (h[0] === 'vl' && h[1]) return visVlFam(h[1]);
   if (h[0] === 'oekonomi') return visOek(h[1] === 'filer' ? 'filer' : 'forud', h[1] === 'ret' && erAdmin() ? (h[2] || 'ny') : '');
   vis('vKalender'); tegnKalender();
@@ -1278,6 +1296,94 @@ async function visAh() {
     const m = [...new Set(d.liste.filter((x) => x.nyheder).map((x) => x.mail))].join(', ');
     try { await navigator.clipboard.writeText(m); besked($('ahMsg'), 'Mails kopieret: ' + m.split(', ').filter(Boolean).length, 'ok'); } catch (e) { besked($('ahMsg'), m, ''); }
   });
+}
+// ---------- Besøg (Lars 31. december 2026 kl. 8.35 og 10.53): trafikken på rtkpadel.dk og mitrtk.dk/padel, hvor den kommer fra,
+// og tragten fra besøg til tilmelding. Motorens handling besoegStat (tal pr. dag, ingen persondata) og ah (tilmeldte til åbent hus).
+// Kun Styregruppen og Padel Team. Et besøg er en visning af siden, ikke en person: siden bruger ingen cookies.
+// Perioder (Lars 31. december kl. 11.39): i dag, 7, 14, 30, 60 og 90 dage.
+let bsDage = 14, bsData = null;
+const BS_PER = [[1, 'I dag'], [7, '7 dage'], [14, '14 dage'], [30, '30 dage'], [60, '60 dage'], [90, '90 dage']];
+const bsDag = (d) => new Date(d.getTime()).toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
+const bsKort = (k) => Number(k.slice(8, 10)) + '. ' + ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][Number(k.slice(5, 7)) - 1];
+const bsPct = (n, af) => af ? Math.round(100 * n / af) + ' %' : '';
+function bsSum(dage, f) { return dage.reduce((s, x) => s + (Number(f(x)) || 0), 0); }
+function bsSaml(dage, felt) { const o = {}; dage.forEach((x) => Object.keys(x[felt] || {}).forEach((k) => { o[k] = (o[k] || 0) + x[felt][k]; })); return Object.keys(o).map((k) => [k, o[k]]).sort((a, b) => b[1] - a[1]); }
+function bsRk(navn, n, af, pink, ekstra) {
+  return '<div class="bs-rk"><span>' + esc(navn) + '</span><b>' + n + (ekstra ? ' <small>' + esc(ekstra) + '</small>' : '') + '</b><div class="ah-bar" aria-hidden="true"><i' + (pink ? ' class="t"' : '') + ' style="width:' + (af ? Math.min(100, Math.round(100 * n / af)) : 0) + '%"></i></div></div>';
+}
+async function visBs(dage) {
+  vis('vBs');
+  if (!erFuld()) { $('vBs').innerHTML = '<p class="hint">Besøg er kun for Styregruppen og Padel Team.</p>'; return; }
+  if (dage) bsDage = dage;
+  if (!bsData) $('vBs').innerHTML = '<p class="hint">Henter …</p>';
+  let ah = null;
+  try { [bsData, ah] = await Promise.all([motor('padel', 'besoegStat', { dage: bsDage }), motor('padel', 'ah', {}).catch(() => null)]); }
+  catch (err) { $('vBs').innerHTML = fejlHtml(err); return; }
+  // Alle dage i perioden, også dem uden besøg
+  const fundet = {}; (bsData.dage || []).forEach((x) => { fundet[x.dag] = x; });
+  const nu = new Date(), alle = [];
+  for (let i = bsDage - 1; i >= 0; i--) { const k = bsDag(new Date(nu.getTime() - i * 86400000)); alle.push(fundet[k] || { dag: k, brutto: 0, visninger: 0, medSlut: 0, blev10: 0, halvvejs: 0, bunden: 0, kilder: {}, henvisninger: {}, enheder: {}, h: {} }); }
+  const hh = (n) => (x) => (x.h || {})[n] || 0;
+  const besoeg = bsSum(alle, (x) => x.visninger), brutto = bsSum(alle, (x) => x.brutto), klik = bsSum(alle, hh('cta'));
+  const ahStart = bsSum(alle, hh('start-ahform')), ahOk = bsSum(alle, hh('ok-aabentHusNy'));
+  const ilStart = bsSum(alle, hh('start-bform')), ilOk = bsSum(alle, hh('ok-beskedNy'));
+  const btStart = bsSum(alle, hh('start-form')), btOk = bsSum(alle, hh('ok-ventelisteNy'));
+  const tilm = (x) => hh('ok-aabentHusNy')(x) + hh('ok-beskedNy')(x) + hh('ok-ventelisteNy')(x);
+  const idag = alle[alle.length - 1], igaar = alle[alle.length - 2];
+  let h = '<p class="hint" style="margin:0 0 8px">&#128274; Kun Styregruppen og Padel Team. Tallene kommer fra rtkpadel.dk og mitrtk.dk/padel. Et besøg er en visning af siden, ikke en person, for siden bruger ingen cookies.</p>';
+  h += '<div class="vl-chips">' + BS_PER.map((p) => '<button type="button" data-bsper="' + p[0] + '" aria-pressed="' + (bsDage === p[0]) + '">' + p[1] + '</button>').join('') + '</div>';
+  h += '<div class="vl-tal"><div><b>' + besoeg + '</b><span>besøg</span></div><div><b>' + klik + '</b><span>trykkede på en knap</span></div><div><b>' + ahOk + '</b><span>til åbent hus</span></div><div><b>' + ilOk + '</b><span>på interesselisten</span></div></div>';
+  h += '<p class="ah-sum" style="margin:0 0 4px">' + (bsDage === 1 ? 'Tallene gælder kun i dag, ' + esc(bsKort(idag.dag)) + '.' : 'I dag: <b>' + idag.visninger + '</b> besøg. I går: <b>' + igaar.visninger + '</b>. Perioden er de seneste ' + bsDage + ' dage, ' + esc(bsKort(alle[0].dag)) + ' til ' + esc(bsKort(idag.dag)) + '.') + '</p>';
+  // Besøg pr. dag (ikke når kun i dag er valgt)
+  const maks = Math.max(1, ...alle.map((x) => x.visninger));
+  if (bsDage > 1) h += '<div class="vl-bok"><div class="vl-bh"><b>Besøg pr. dag</b><span class="vl-m af">flest: ' + maks + '</span></div>';
+  if (bsDage > 1) h += '<div class="bs-dia" role="img" aria-label="Besøg pr. dag de seneste ' + bsDage + ' dage. Flest på én dag: ' + maks + '.">' + alle.map((x) => '<div title="' + esc(bsKort(x.dag) + ': ' + x.visninger + ' besøg' + (tilm(x) ? ', ' + tilm(x) + ' tilmeldt' : '')) + '">' + (tilm(x) ? '<i class="t"></i>' : '') + '<i style="height:' + Math.round(100 * x.visninger / maks) + '%"></i></div>').join('') + '</div>';
+  if (bsDage > 1) h += '<div class="bs-akse"><span>' + esc(bsKort(alle[0].dag)) + '</span><span>' + esc(bsKort(idag.dag)) + '</span></div>';
+  if (bsDage > 1) h += '<p class="bs-forkl"><i></i>Besøg<i class="t"></i>Dage, hvor nogen meldte sig til</p></div>';
+  // Tragten
+  h += '<div class="bs-to">';
+  h += '<div class="vl-bok" data-bstragt="ah"><div class="vl-bh"><b>Åbent hus: fra besøg til tilmelding</b></div>' + bsRk('Besøg', besoeg, besoeg) + bsRk('Trykkede på en knap', klik, besoeg, false, bsPct(klik, besoeg)) + bsRk('Begyndte på skemaet', ahStart, besoeg, false, bsPct(ahStart, besoeg)) + bsRk('Meldte sig til', ahOk, besoeg, true, bsPct(ahOk, besoeg))
+    + '<p class="ah-sum">' + (ahStart ? ahOk + ' af ' + ahStart + ', der begyndte på skemaet, gjorde det færdigt.' : 'Ingen er begyndt på skemaet i perioden.') + '</p></div>';
+  h += '<div class="vl-bok" data-bstragt="il"><div class="vl-bh"><b>Interesselisten</b></div>' + bsRk('Besøg', besoeg, besoeg) + bsRk('Begyndte på skemaet', ilStart, besoeg, false, bsPct(ilStart, besoeg)) + bsRk('Skrev sig på listen', ilOk, besoeg, true, bsPct(ilOk, besoeg))
+    + (btStart || btOk ? '<div class="vl-bh" style="margin-top:10px"><b>Bindende tilmelding til hold</b></div>' + bsRk('Begyndte på tilmeldingen', btStart, besoeg, false, bsPct(btStart, besoeg)) + bsRk('Tilmeldte sig', btOk, besoeg, true, bsPct(btOk, besoeg))
+      : '<p class="ah-sum">Den bindende tilmelding til hold er lukket og åbner igen 10. januar. Den kommer med her, når den er i gang.</p>') + '</div>';
+  h += '</div>';
+  // Hvor kommer de fra
+  const navnK = (k) => k === '(ingen)' ? 'Uden kampagnekode' : k, navnH = (k) => k === '(ingen)' ? 'Direkte eller ukendt' : k;
+  const liste = (par, navn, tom) => par.length ? par.slice(0, 8).map((p) => bsRk(navn(p[0]), p[1], besoeg, false, bsPct(p[1], besoeg))).join('') + (par.length > 8 ? '<p class="ah-sum">Og ' + (par.length - 8) + ' andre.</p>' : '') : '<p class="ah-sum">' + tom + '</p>';
+  h += '<div class="bs-to">';
+  h += '<div class="vl-bok" data-bsboks="kilder"><div class="vl-bh"><b>Kampagner</b><span class="vl-m af">?kilde= i linket</span></div>' + liste(bsSaml(alle, 'kilder'), navnK, 'Ingen besøg i perioden.') + '</div>';
+  h += '<div class="vl-bok" data-bsboks="henv"><div class="vl-bh"><b>Kommer fra</b><span class="vl-m af">siden før</span></div>' + liste(bsSaml(alle, 'henvisninger'), navnH, 'Ingen besøg i perioden.') + '</div>';
+  h += '</div>';
+  // Enheder og engagement
+  const enh = bsSaml(alle, 'enheder').map((p) => [({ mobil: 'Mobil', computer: 'Computer', tablet: 'Tablet', '(ingen)': 'Ukendt' })[p[0]] || p[0], p[1]]);
+  const maalt = bsSum(alle, (x) => x.medSlut);
+  h += '<div class="bs-to">';
+  h += '<div class="vl-bok" data-bsboks="enheder"><div class="vl-bh"><b>Enhed</b></div>' + (enh.length ? enh.map((p) => bsRk(p[0], p[1], besoeg, false, bsPct(p[1], besoeg))).join('') : '<p class="ah-sum">Ingen besøg i perioden.</p>') + '</div>';
+  h += '<div class="vl-bok" data-bsboks="eng"><div class="vl-bh"><b>Hvad gjorde de?</b><span class="vl-m af">' + maalt + ' målt</span></div>'
+    + [['Blev mindst 10 sekunder', bsSum(alle, (x) => x.blev10)], ['Nåede halvvejs ned', bsSum(alle, (x) => x.halvvejs)], ['Nåede bunden', bsSum(alle, (x) => x.bunden)], ['Så videoen', bsSum(alle, hh('video'))], ['Åbnede spørgsmål og svar', bsSum(alle, hh('faq'))], ['Trykkede videre til PadelPit', bsSum(alle, hh('padelpit'))]]
+      .map((p) => bsRk(p[0], p[1], maalt, false, bsPct(p[1], maalt))).join('')
+    + '<p class="ah-sum">Procenten er af de besøg, hvor tiden blev målt. Ikke alle telefoner når at sende målingen, når siden lukkes.</p></div>';
+  h += '</div>';
+  // Tilmeldte til åbent hus efter kampagne (fra tilmeldingerne, ikke fra besøgene)
+  if (ah && ah.liste) {
+    const pr = {}; ah.liste.forEach((x) => { const k = x.kilde || '(ingen)'; pr[k] = pr[k] || { t: 0, p: 0 }; pr[k].t++; pr[k].p += Number(x.antal) || 0; });
+    const par = Object.keys(pr).map((k) => [k, pr[k]]).sort((a, b) => b[1].t - a[1].t);
+    h += '<div class="vl-bok" data-bsboks="ahkilde"><div class="vl-bh"><b>Tilmeldte til åbent hus i alt</b><span class="vl-m ok">' + ah.ialt.tilmeldinger + ' tilmeldinger · ' + ah.ialt.personer + ' personer</span></div>'
+      + (par.length ? par.map((p) => bsRk(navnK(p[0]), p[1].t, ah.ialt.tilmeldinger, true, p[1].p + (p[1].p === 1 ? ' person' : ' personer'))).join('') : '<p class="ah-sum">Ingen har meldt sig til endnu.</p>')
+      + '<p class="ah-sum">Alle aktive tilmeldinger, uanset periode, fordelt på kampagnen i det link, de kom med. Dag for dag står under <a href="#aabenthus">Åbent hus</a>.</p></div>';
+  }
+  // Dag for dag
+  h += '<details class="bs-det"><summary>Dag for dag</summary><table class="bs-tab"><thead><tr><th>Dag</th><th>Besøg</th><th>Knap</th><th>Åbent hus</th><th>Interesseliste</th></tr></thead><tbody>'
+    + alle.slice().reverse().map((x) => '<tr><td>' + esc(bsKort(x.dag)) + '</td><td>' + x.visninger + '</td><td>' + hh('cta')(x) + '</td><td>' + hh('ok-aabentHusNy')(x) + '</td><td>' + hh('ok-beskedNy')(x) + '</td></tr>').join('') + '</tbody></table></details>';
+  h += '<div class="pd-knapper"><button type="button" class="ghost small" id="bsOpdater">Opdatér</button> <button type="button" class="ghost small" id="bsCsv">Hent som regneark</button></div>';
+  h += '<p class="hint">Facebook og Instagram henter ofte siden i baggrunden, før nogen trykker. De hentninger tæller ikke som besøg' + (brutto > besoeg ? ' (' + (brutto - besoeg) + ' i perioden)' : '') + '. "Trykkede på en knap" er besøg, hvor nogen trykkede på en af tilmeldingsknapperne. Tilmeldingerne her er talt på siden, så en prøve eller en, der skriver sig op to gange, tæller med. De rigtige lister står under Åbent hus og i arket RTK padel.</p>';
+  $('vBs').innerHTML = h;
+  $('vBs').querySelectorAll('[data-bsper]').forEach((b) => b.addEventListener('click', () => visBs(Number(b.dataset.bsper))));
+  $('bsOpdater').addEventListener('click', () => visBs());
+  $('bsCsv').addEventListener('click', () => vlCsv([['Dag', 'Besøg', 'Hentet i baggrunden', 'Trykkede på en knap', 'Begyndte åbent hus', 'Meldte sig til åbent hus', 'Begyndte interesselisten', 'Skrev sig på interesselisten', 'Begyndte bindende tilmelding', 'Bindende tilmelding', 'Blev mindst 10 sek', 'Nåede halvvejs', 'Mobil', 'Computer og tablet', 'Kampagner', 'Kommer fra']]
+    .concat(alle.slice().reverse().map((x) => [x.dag, x.visninger, x.brutto - x.visninger, hh('cta')(x), hh('start-ahform')(x), hh('ok-aabentHusNy')(x), hh('start-bform')(x), hh('ok-beskedNy')(x), hh('start-form')(x), hh('ok-ventelisteNy')(x), x.blev10 || 0, x.halvvejs || 0, (x.enheder || {}).mobil || 0, ((x.enheder || {}).computer || 0) + ((x.enheder || {}).tablet || 0),
+      Object.keys(x.kilder || {}).map((k) => navnK(k) + ' ' + x.kilder[k]).join(', '), Object.keys(x.henvisninger || {}).map((k) => navnH(k) + ' ' + x.henvisninger[k]).join(', ')])), 'besoeg_padel.csv'));
 }
 async function visVlFam(nr) {
   vis('vVl');
